@@ -9,9 +9,9 @@
         <a href="{% url 'show_user_cart_items' %}">cart</a>
         <a href="{% url 'main_page' %}">home</a>
         <select name="" id="" onchange="if(this.value) location.href = this.value">
-            {% for cat in category_list %}
-            {% if cat.slug %}
-            <option value="{% url 'category_products_view' cat.slug %}">{{ cat.name }}</option>
+            {% for category in category_list %}
+            {% if category.slug %}
+            <option value="{% url 'category_products_view' category.slug %}">{{ category.name }}</option>
             {% endif %}
             {% endfor %}
         </select>
