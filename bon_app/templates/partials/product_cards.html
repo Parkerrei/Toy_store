@@ -1,6 +1,6 @@
 {% for product in products %}
 <div class="product-card">
-    <a href="{% url 'category_products_view' category.slug %}">
+    <a href="">
         <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
         <div class="product-info">
             <p class="price">₹{{ product.price }}</p>
