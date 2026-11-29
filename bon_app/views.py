@@ -294,6 +294,7 @@ def category_products_view(request, slug):
 def dedicated_product_page(request,slug):
     print('working ho hooooooo')
     return render(request,'dedicated_product_page')
+
 # User logout view
 def user_log_out(request):
     # print('before logout:',list(request.session.items()))
