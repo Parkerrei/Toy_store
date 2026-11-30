@@ -29,9 +29,9 @@ class Product(models.Model):
 
     class Meta:
         indexes = [
-            models.Index(fields=['name','id'])
+            models.Index(fields=['name','id','slug'])
         ]
-        
+
     def save(self,*args,**kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
