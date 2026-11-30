@@ -145,7 +145,7 @@ def main_page(request):
 # payments/views.py
 client         = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
 client.timeout = 10  # Set a timeout of 10 seconds for Razorpay API requests
-logger = logging.getLogger(__name__)
+logger         = logging.getLogger(__name__)
 
 # Razorpay checkout initiation endpoint
 def initiate_razorpay_checkout_for_single_item(request, productId):
