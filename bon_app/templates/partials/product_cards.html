@@ -1,6 +1,4 @@
 {% for product in products %}
-{% for cat in categories %}
-{% if cat.slug %}
 <div class="product-card">
     <a href="% url 'dedicated_product_page' cat.slug %">
         <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
@@ -17,6 +15,4 @@
         <span class="btn-spinner hidden"></span>
     </button> -->
 </div>
-{% endif %}
-{% endfor %}
 {% endfor %}
