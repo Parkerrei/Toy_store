@@ -293,7 +293,7 @@ def category_products_view(request, slug):
 
 def dedicated_product_page(request,slug):
     print('working ho hooooooo')
-    return render(request,'dedicated_product_page')
+    return render(request,'dedicated_product_page.html')
 
 # User logout view
 def user_log_out(request):
