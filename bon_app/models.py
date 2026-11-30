@@ -25,11 +25,17 @@ class Product(models.Model):
     stock    = models.PositiveIntegerField(default=0)
     price    = models.PositiveIntegerField()
     product_description = models.CharField(max_length=400,null=True)
+    slug = models.SlugField(unique=True,blank=True,null=True)
 
     class Meta:
         indexes = [
             models.Index(fields=['name','id'])
         ]
+        
+    def save(self,*args,**kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args,**kwargs)
 
     def __str__(self): 
         return self.name
