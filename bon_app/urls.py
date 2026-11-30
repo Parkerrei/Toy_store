@@ -1,8 +1,9 @@
 from django.urls import path
 
-from .views import signup_user,user_log_in,main_page,initiate_razorpay_checkout_for_single_item,user_log_out,add_to_cart,show_user_cart_items,wipe_user_cart,user_cart_order_payment,increment_item,decrement_item,category_products_view
+from .views import signup_user,user_log_in,main_page,initiate_razorpay_checkout_for_single_item,user_log_out,add_to_cart,show_user_cart_items,wipe_user_cart,user_cart_order_payment,increment_item,decrement_item,category_products_view,dedicated_product_page
 
 urlpatterns = [
+                path('dedicated_product_page/<slug:slug>/',dedicated_product_page,name='dedicated_product_page'),
                 path('signup_user',signup_user,name='signup_user'),
                 path('logged/',user_log_in,name='logged'),
                 path('',main_page,name='main_page'),
