@@ -292,8 +292,8 @@ def category_products_view(request, slug):
     })
 
 def dedicated_product_page(request,slug):
-    print('working ho hooooooo')
-    return render(request,'dedicated_product_page.html')
+    product = get_object_or_404(Product.objects.only('name','price','image','product_description',slug=slug))
+    return render(request,'dedicated_product_page.html',{'product':product})
 
 # User logout view
 def user_log_out(request):
