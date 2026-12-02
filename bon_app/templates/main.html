@@ -436,6 +436,16 @@
                 margin-top: 110px;
             }
         }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-nav);
+            color: var(--text-muted);
+            position: fixed;
+            bottom: 0;
+        }
     </style>
 </head>
 
@@ -488,6 +498,9 @@
     </div>
     <dialog></dialog>
     <input type="hidden" name="csrfmiddlewaretoken" id="token" value="{{csrf_token}}">
+    <footer>
+        <p>&copy; 2023 Cheri BonBon. All rights reserved.</p>
+    </footer>
 </body>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
