@@ -451,6 +451,11 @@
             addToCartButton.disabled = false;
         });
 
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        const buyButton = document.querySelector('.buy');
+        const dialog = document.querySelector('dialog');
+
         buyButton.addEventListener('click', function () {
             buyButton.disabled = true;
             const productId = this.getAttribute('data-id');
@@ -507,6 +512,7 @@
                 })
         });
     });
+
 
     // HELPER FUNCTION TO SEND TRANSACTION DATA BACK TO DJANGO FOR VERIFICATION //
     function paymentVerification(razorpayResponse) {
