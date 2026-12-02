@@ -255,12 +255,6 @@
         .nav-hidden {
             transform: translateY(-100%);
         }
-
-        main {
-            border: 1px solid var(--border);
-            display: flex;
-            padding: 10px;
-        }
     </style>
 </head>
 
@@ -273,7 +267,7 @@
             <a id="log-in" href="{% url 'logged' %}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}">sign up</a>
             {% else %}
-            <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></h4>strong></h4>
+            <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></strong></h4>
             {% endif %}
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
