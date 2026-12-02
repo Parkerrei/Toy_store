@@ -292,8 +292,9 @@ def category_products_view(request, slug):
     })
 
 def dedicated_product_page(request,slug):
-    product = get_object_or_404(Product,slug=slug)
-    return render(request,'dedicated_product_page.html',{'product':product})
+    product = get_object_or_404(Product,slug=slug)    
+    categories = Category.objects.all()
+    return render(request,'dedicated_product_page.html',{'product':product,'categories':categories})
 
 # User logout view
 def user_log_out(request):
