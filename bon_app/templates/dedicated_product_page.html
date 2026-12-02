@@ -267,7 +267,7 @@
             justify-content: center;
             gap: 70px;
             border: 1px solid var(--border);
-            overflow-wrap: hidden;
+            overflow: hidden;
             flex-wrap: wrap;
         }
 
@@ -317,7 +317,7 @@
             border: none;
             border-radius: var(--radius);
             background-color: var(--accent);
-            padding: 6px;
+            padding: 8px;
             width: 100%;
 
         }
@@ -325,6 +325,16 @@
         .product-info {
             display: flex;
             flex-direction: column;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-nav);
+            color: var(--text-muted);
+            position: fixed;
+            bottom: 0;
         }
     </style>
 </head>
@@ -383,6 +393,9 @@
             </button>
         </div>
     </main>
+    <footer>
+        <p>&copy; 2023 Cheri BonBon. All rights reserved.</p>
+    </footer>
 
 </body>
 
