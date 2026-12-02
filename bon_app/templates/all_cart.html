@@ -301,6 +301,16 @@
             transition: all 0.3s ease;
             /* Smooth transition */
         }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-nav);
+            color: var(--text-muted);
+            position: fixed;
+            bottom: 0;
+        }
     </style>
 </head>
 
@@ -371,7 +381,11 @@
 
     <input type="hidden" name="csrfmiddlewaretoken" id="token" value="{{csrf_token}}">
     <div id="toast-notification" class="toast-hidden"></div>
+
     <dialog></dialog>
+    <footer>
+        &copy; 2023 Cheri BonBon. All rights reserved.
+    </footer>
 </body>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
