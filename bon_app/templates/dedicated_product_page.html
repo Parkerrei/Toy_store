@@ -401,10 +401,147 @@
             </button>
         </div>
     </main>
+
     <footer>
         <p>&copy; 2023 Cheri BonBon. All rights reserved.</p>
     </footer>
-
+    <dialog></dialog>
 </body>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const addToCartButton = document.querySelector('.add-to-cart');
+        const buyButton = document.querySelector('.buy');
+        const dialog = document.querySelector('dialog');
+
+        addToCartButton.addEventListener('click', function () {
+            addToCartButton.disabled = true;
+            const productId = this.getAttribute('data-id');
+            fetch(`/add_to_cart/${productId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                },
+
+            })
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`error : ${response.status}`)
+                    } return response.json()
+                })
+                .then(data => {
+                    if (data.success) {
+                        dialog.textContent = data.success;
+                        dialog.showModal();
+                        setTimeout(() => {
+                            dialog.close();
+                        }, 3000);
+                    } else {
+                        dialog.textContent = data.error || 'Failed to add product to cart.';
+                        dialog.showModal();
+                        setTimeout(() => {
+                            dialog.close();
+                        }, 3000);
+                        alert('Failed to add product to cart.');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }).finally(() => {
+
+            addToCartButton.disabled = false;
+        });
+
+        buyButton.addEventListener('click', function () {
+            buyButton.disabled = true;
+            const productId = this.getAttribute('data-id');
+            fetch(`/initiate_razorpay_checkout_for_single_item/${productId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                },
+
+            })
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`error : ${response.status}`)
+                    } return response.json()
+                })
+                .then(data => {
+                    if (data.error) {
+                        dialog.textContent = data.error;
+                        dialog.showModal();
+                        setTimeout(() => {
+                            dialog.close();
+                        }, 3000);
+                    } else {
+                        const options = {
+                            "notes": order_data.notes,
+                            "key": order_data.key,
+                            "amount": order_data.amount,
+                            "currency": order_data.currency,
+                            "name": "cheri bon_bon",
+                            "description": "thanks visit again",
+                            "order_id": order_data.order_id,
+                            "handler": function (razorpayResponse) {
+                                paymentVerification(razorpayResponse);
+                            },
+                            "theme": {
+                                "color": "#3399cc"
+                            }
+                        };
+                        const rzp1 = new Razorpay(options);
+                        rzp1.open();
+                    }
+                })
+
+                .catch(error => {
+                    dialog.textContent = 'An error occurred while initiating the payment. Please try again.';
+                    dialog.showModal();
+                    setTimeout(() => {
+                        dialog.close();
+                    }, 3000);
+                })
+                .finally(() => {
+                    buyButton.disabled = false;
+                })
+        });
+    });
+
+    // HELPER FUNCTION TO SEND TRANSACTION DATA BACK TO DJANGO FOR VERIFICATION //
+    function paymentVerification(razorpayResponse) {
+        const id = document.getElementById('token').value
+        const show_message = document.querySelector('dialog')
+        fetch('cryptographic_signature_check/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': id,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(razorpayResponse)
+        }
+
+        ).then((response) => {
+            if (!response.ok) {
+                throw new Error(`something wrong  ${response.status}`)
+            }
+            return response.json();
+
+        }).then((data) => {
+            show_message.innerText = data.success
+            show_message.showModal()
+            setTimeout(() => {
+                show_message.close()
+            }, 3000)
+
+        }).catch(error => {
+            show_message.innerText = error
+            show_message.showModal()
+            setTimeout(() => {
+                show_message.close()
+            }, 3000)
+        })
+    }
+</script>
 
 </html>
