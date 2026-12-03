@@ -468,9 +468,19 @@
 
             })
                 .then((response) => {
-                    if (!response.ok) {
-                        throw new Error(`error : ${response.status}`)
-                    } return response.json()
+                    if (response.status === 401) {
+                        return response.json().then(data => {
+                            if (data.authenticated === false && data.next_url) {
+                                window.location.href = data.next_url;
+                            }
+                        })
+                    }
+                    else if (!response.ok) {
+                        throw new Error(`Server status ${response.status}: Failed to process purchase.!!`);
+                    }
+                    else {
+                        return response.json();
+                    }
                 })
                 .then(data => {
                     if (data.error) {
