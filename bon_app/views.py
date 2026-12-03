@@ -298,7 +298,6 @@ def dedicated_product_page(request,slug):
 
 # User logout view
 def user_log_out(request):
-    logout(request)
     next_url = request.GET.get('next') or request.POST.get('next')
     if next_url and url_has_allowed_host_and_scheme(
         url=next_url,
@@ -306,7 +305,7 @@ def user_log_out(request):
         require_https=request.is_secure()):
         logout(request)
         return redirect(next_url)
-   
+    logout(request)
     return redirect('main_page')
 
   # Ensures database integrity
