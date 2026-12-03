@@ -482,9 +482,9 @@
                         return response.json();
                     }
                 })
-                .then(data => {
-                    if (data.error) {
-                        dialog.textContent = data.error;
+                .then(order_data => {
+                    if (order_data.error) {
+                        dialog.textContent = order_data.error;
                         dialog.showModal();
                         setTimeout(() => {
                             dialog.close();
@@ -504,18 +504,19 @@
                             "theme": {
                                 "color": "#3399cc"
                             }
-                        };
+                        }
                         const rzp1 = new Razorpay(options);
                         rzp1.open();
                     }
                 })
 
                 .catch(error => {
-                    dialog.textContent = 'An error occurred while initiating the payment. Please try again.';
+                    dialog.textContent = 'An error occurred while initiating the payment. Please try again.'
+                    console.log(`Error:  ${error.message}`)
                     dialog.showModal();
                     setTimeout(() => {
-                        dialog.close();
-                    }, 3000);
+                        dialog.close()
+                    }, 3000)
                 })
                 .finally(() => {
                     buyButton.disabled = false;
