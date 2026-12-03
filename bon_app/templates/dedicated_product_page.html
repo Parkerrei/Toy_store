@@ -328,10 +328,11 @@
             width: 100%;
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
         }
-        a{
+
+        a {
             text-decoration: none;
             color: var(--accent);
-            
+
         }
 
         .product-info {
@@ -373,7 +374,8 @@
                     <circle cx="8" cy="20" r="2" />
                 </svg>
             </a>
-            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}" style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}"
+                style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
@@ -411,7 +413,7 @@
         <p>&copy; 2023 Cheri BonBon. All rights reserved.</p>
     </footer>
     <dialog></dialog>
-    
+
 </body>
 
 <!-- // load official razorpay checkout script from cdn to enable razorpay payment gateway // -->
