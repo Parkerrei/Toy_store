@@ -300,7 +300,7 @@
         }
 
         .btn-container {
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             line-height: 0.1;
             position: relative;
             background-color: white;
@@ -326,6 +326,7 @@
             background-color: var(--accent);
             padding: 8px;
             width: 100%;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 
         }
 
@@ -368,7 +369,7 @@
                     <circle cx="8" cy="20" r="2" />
                 </svg>
             </a>
-            <a id="logout" href="{% url 'user_log_out' %}" style="color: #f51f1f;text-decoration: none;">Sign Out</a>
+            <a id="logout" href="{% url 'user_log_out' %}" style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
