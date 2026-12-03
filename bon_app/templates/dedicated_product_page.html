@@ -407,6 +407,7 @@
         <p>&copy; 2023 Cheri BonBon. All rights reserved.</p>
     </footer>
     <dialog></dialog>
+    <input type="hidden" name="next" id="next" value="{{ request.GET.next|default:'' }}">
 </body>
 
 <!-- // load official razorpay checkout script from cdn to enable razorpay payment gateway // -->
