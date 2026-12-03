@@ -477,7 +477,7 @@
             </a>
 
             {% else %}
-            <a id="logout" href="{% url 'user_log_out' %}" style="color: #f51f1f;">Sign Out</a>
+            <h1>Cheri BonBon</h1>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
@@ -485,7 +485,7 @@
                 {% endif %}
                 {% endfor %}
             </select>
-            <h1>Cheri BonBon</h1>
+            <a id="logout" href="{% url 'user_log_out' %}" style="color: #f51f1f;">Sign Out</a>
             <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</strong></h4></big>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
