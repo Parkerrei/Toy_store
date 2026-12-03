@@ -359,8 +359,8 @@
         <nav>
             {% if not user.is_authenticated %}
             <h4 class="welcome-msg">Hello, <strong><big>{{ user }}</big></strong></h4>
-            <a id="log-in" href="{% url 'logged' %}">log in</a>
-            <a id="sign-up" href="{% url 'signup_user' %}">sign up</a>
+            <a id="log-in" href="{% url 'logged' %}?next={{ request.get_full_path|urlencode }}">log in</a>
+            <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
@@ -369,7 +369,7 @@
                 {% endfor %}
             </select>
             <h1>Cheri BonBon</h1>
-            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}"
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}"
                 style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
