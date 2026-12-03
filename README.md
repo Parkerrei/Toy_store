@@ -3,6 +3,7 @@ Site Link : https://peter.pythonanywhere.com
 
 BACKEND:-
 - Solved race condition.
+- preventing open redirect attach in login and logout view by using django (url_has_allowed_host_and_scheme()) function.
 - Solved n+1 problem.
 - Optimize query by using select related.
 - added login system.
