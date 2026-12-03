@@ -369,7 +369,7 @@
                     <circle cx="8" cy="20" r="2" />
                 </svg>
             </a>
-            <a id="logout" href="{% url 'user_log_out' %}" style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}" style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
