@@ -407,6 +407,10 @@
     </footer>
     <dialog></dialog>
 </body>
+
+<!-- // load official razorpay checkout script from cdn to enable razorpay payment gateway // -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const addToCartButton = document.querySelector('.add-to-cart');
@@ -452,6 +456,7 @@
         });
 
     });
+
     document.addEventListener('DOMContentLoaded', function () {
         const buyButton = document.querySelector('.buy');
         const dialog = document.querySelector('dialog');
