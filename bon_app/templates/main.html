@@ -453,7 +453,7 @@
     <div id="nav-container">
         <nav>
             {% if not user.is_authenticated %}
-            <h4 class="welcome-msg">Hello, <strong><big>{{ user }}</strong></h4></big>
+            <h4 class="welcome-msg">Hello, <strong><big> Guest </strong></h4></big>
             <a id="log-in" href="{% url 'logged' %}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}">sign up</a>
             {% else %}
