@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.http import JsonResponse
-from .models import Category,Product,CartItem,Order,OrderItems,Payment
+from .models import Category,Product,CartItem,Order,OrderItems,Payment,ProductImages
 from django.db import transaction
 from django.db.models import F,Sum,When,Case,PositiveBigIntegerField
 import json
@@ -293,8 +293,9 @@ def category_products_view(request, slug):
 
 def dedicated_product_page(request,slug):
     product = get_object_or_404(Product,slug=slug)    
+    image_per_product = ProductImages.objects.filter(product=product)
     categories = Category.objects.all()
-    return render(request,'dedicated_product_page.html',{'product':product,'categories':categories})
+    return render(request,'dedicated_product_page.html',{'product':product,'categories':categories,'image_per_product':image_per_product})
 
 # User logout view
 def user_log_out(request):
