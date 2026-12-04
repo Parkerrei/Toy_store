@@ -61,6 +61,7 @@ class Command(BaseCommand):
 
                                     #this saves the model and copies the image to your media folder automatically
                                     product.image.save(filename,django_file,save=True)
+                                    Product.objects.create(product=product,image=product.image)
                                 self.stdout.write(self.style.SUCCESS(f'successfully added product:{product_name}'))
                 self.stdout.write(self.style.SUCCESS('\n data population completed!'
                         ))
