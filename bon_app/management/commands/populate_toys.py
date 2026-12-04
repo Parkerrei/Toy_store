@@ -64,7 +64,7 @@ class Command(BaseCommand):
                                     product.image.save(filename,django_file,save=True)
                                     f.seek(0)
                                     product_image = ProductImages(product=product)
-                                    product_image.image.save(f'{uuid.uuid4()}{ext}', django_file, save=True)  # <-- Fixed
+                                    product_image.image.save(unique_filename, django_file, save=True)  # <-- Fixed
 
                                     self.stdout.write(self.style.SUCCESS(f'successfully added product:{product_name}'))
                 self.stdout.write(self.style.SUCCESS('\n data population completed!'
