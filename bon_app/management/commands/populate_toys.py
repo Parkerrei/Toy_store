@@ -60,9 +60,9 @@ class Command(BaseCommand):
                                         stock=random.randint(5,50),
                                         price=random.choice([19.99,29.99,49.99])
                                     )
-                                    f.seek(0)
                                     #this saves the model and copies the image to your media folder automatically
                                     product.image.save(filename,django_file,save=True)
+                                    f.seek(0)
                                     ProductImages.objects.create(product=product,image=django_file)
                                 self.stdout.write(self.style.SUCCESS(f'successfully added product:{product_name}'))
                 self.stdout.write(self.style.SUCCESS('\n data population completed!'
