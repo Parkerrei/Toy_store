@@ -3,7 +3,7 @@ import random
 from django.core.management.base import BaseCommand
 from django.core.files import File 
 from django.utils.text import slugify 
-from bon_app.models import Category,Product
+from bon_app.models import Category,Product,ProductImages
 import uuid
 from django.db import transaction,connection
    
@@ -61,7 +61,7 @@ class Command(BaseCommand):
 
                                     #this saves the model and copies the image to your media folder automatically
                                     product.image.save(filename,django_file,save=True)
-                                    Product.objects.create(product=product,image=product.image)
+                                    ProductImages.objects.create(product=product,image=product.image)
                                 self.stdout.write(self.style.SUCCESS(f'successfully added product:{product_name}'))
                 self.stdout.write(self.style.SUCCESS('\n data population completed!'
                         ))
