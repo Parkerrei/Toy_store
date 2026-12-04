@@ -33,7 +33,7 @@ class Command(BaseCommand):
                             name = category_name,
                             defaults = {'description':f'all types of {category_name} '}
                         )
-
+ 
                         if created:
                             self.stdout.write(self.style.SUCCESS(f'created category:{category_name}'))
 
