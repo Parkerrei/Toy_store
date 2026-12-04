@@ -40,6 +40,8 @@ class Command(BaseCommand):
                         #loop through images inside  the category folder 
                         for filename in os.listdir(category_path):
                             if filename.lower().endswith(('.jpg','.jpeg','.png','webp')):
+                                #• ('blue_shirt', '.jpg').     • [0]: Grabs the first part ('blue_shirt'),
+                                #  giving you the clean name without .jpg or .png.
                                 product_name = os.path.splitext(filename)[0]
                                 file_path = os.path.join(category_path,filename) 
 
@@ -58,10 +60,10 @@ class Command(BaseCommand):
                                         stock=random.randint(5,50),
                                         price=random.choice([19.99,29.99,49.99])
                                     )
-
+                                    f.seek(0)
                                     #this saves the model and copies the image to your media folder automatically
                                     product.image.save(filename,django_file,save=True)
-                                    ProductImages.objects.create(product=product,image=product.image)
+                                    ProductImages.objects.create(product=product,image=django_file)
                                 self.stdout.write(self.style.SUCCESS(f'successfully added product:{product_name}'))
                 self.stdout.write(self.style.SUCCESS('\n data population completed!'
                         ))
