@@ -233,6 +233,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         'receipt': order['receipt']
     })
 
+
 # Razorpay signature verification endpoint
 def cryptographic_signature_check(request):
     if request.method != 'POST':
