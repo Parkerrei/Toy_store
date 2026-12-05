@@ -8,6 +8,10 @@
 
     <style>
         body {
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             margin: 0;
             font-family: var(--font);
             background-color: var(--bg-main);
@@ -154,6 +158,9 @@
         nav a#logout {
             grid-column: 2;
             font-size: 0.8rem;
+            height: auto;
+            padding: 8px 16px;
+
         }
 
         /*6. GRADUAL RESPONSIVE BREAKPOINTS (Tablets >=768px)==========================================*/
@@ -200,13 +207,7 @@
                 /* Safely returns to screen layouts */
             }
 
-            .product-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                /* Larger fluid cells */
-                gap: 20px;
-                padding: 0 24px;
 
-            }
         }
 
         /* ==========================================
@@ -218,12 +219,6 @@
                 /* Sweeping layout allocation across big screen monitors */
             }
 
-            .product-grid {
-                grid-template-columns: repeat(4, 1fr);
-                /* Locks cleanly into an aesthetic 4-column alignment */
-                gap: 24px;
-
-            }
         }
 
 
@@ -264,6 +259,7 @@
         }
 
         main {
+            flex: 1;
             width: 100%;
             position: absolute;
             top: 80px;
@@ -282,7 +278,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-
             background-color: rgba(230, 205, 209, 0.849);
             padding: 40px;
             border-radius: 5px;
@@ -296,12 +291,11 @@
             height: 300px;
             overflow: hidden;
             border-radius: 5px;
-
         }
 
         .btn-container {
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-            line-height: 0.1;
+            line-height: 1;
             position: relative;
             background-color: white;
             color: black;
@@ -347,8 +341,29 @@
             padding: 20px;
             background-color: var(--bg-nav);
             color: var(--text-muted);
-            position: fixed;
-            bottom: 0;
+
+        }
+
+        @media (max-width : 600px) {
+            .product-info {
+                flex: 1 1 45%;
+            }
+        }
+
+        .back-btn {
+            display: inline-block;
+            /* Treats the link like a solid box instead of loose text */
+            width: fit-content;
+            /* Border hugs the text tightly instead of stretching wide */
+            white-space: nowrap;
+            /* Prevents "Back" from wrapping onto two lines on small screens */
+            flex-shrink: 0;
+            /* Stops Flexbox from squishing the button when the screen shrinks */
+            align-self: center;
+            /* Prevents Flexbox from stretching the top/bottom border */
+            padding: 8px 16px;
+            /* Gives consistent, fixed spacing inside the border */
+            height: auto;
         }
     </style>
 </head>
@@ -358,7 +373,7 @@
     <div id="nav-container">
         <nav>
             {% if not user.is_authenticated %}
-            <a href="{% url 'main_page' %}">Back</a>
+            <a class="back-btn" href="{% url 'main_page' %}">Back</a>
             <h4 class="welcome-msg">Hello, <strong><big>Guest</big></strong></h4>
             <a id="log-in" href="{% url 'logged' %}?next={{ request.get_full_path|urlencode }}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
@@ -386,7 +401,7 @@
             </a>
 
             {% else %}
-            <a href="{% url 'main_page' %}">Back</a>
+            <a class="back-btn" href="{% url 'main_page' %}">Back</a>
 
             <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></strong></h4>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
@@ -422,10 +437,8 @@
                 <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
             </div>
             <div>
-                
                 <img src="{{ product.image.url}}" alt="Additional Image" loading="lazy"
                     style="width: 50px; height: 50px; margin: 5px;">
-                
             </div>
         </div>
 
