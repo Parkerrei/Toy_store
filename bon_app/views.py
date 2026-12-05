@@ -292,10 +292,9 @@ def category_products_view(request, slug):
     })
 
 def dedicated_product_page(request,slug):
-    product = get_object_or_404(Product,slug=slug)    
-    image_per_product = ProductImages.objects.filter(product=product)
+    product = get_object_or_404(Product.objects.prefetch_related('images'),slug=slug)
     categories = Category.objects.all()
-    return render(request,'dedicated_product_page.html',{'product':product,'categories':categories,'image_per_product':image_per_product})
+    return render(request,'dedicated_product_page.html',{'product':product,'categories':categories})
 
 # User logout view
 def user_log_out(request):
