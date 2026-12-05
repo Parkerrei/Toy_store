@@ -422,10 +422,10 @@
                 <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
             </div>
             <div>
-                {% for image in image_per_product %}
-                <img src="{{ image.image.url}}" alt="Additional Image" loading="lazy"
+                
+                <img src="{{ product.image.url}}" alt="Additional Image" loading="lazy"
                     style="width: 50px; height: 50px; margin: 5px;">
-                {% endfor %}
+                
             </div>
         </div>
 
