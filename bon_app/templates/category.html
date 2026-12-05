@@ -22,18 +22,18 @@
 <div class="product-cart">
     {% for product in products %}
     <div class="itm-container">
-        <h3>{{ product.name }}</h3>
-        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
-        <button class="cart-btn" data-id="{{ product.id }}">add to cart</button>
+        <a href="{% url 'dedicated_product_page' product.slug %}">
+            <h3>{{ product.name }}</h3>
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+            <button class="cart-btn" data-id="{{ product.id }}">add to cart</button>
 
-        <!-- loading spinner /// -->
-        <button class="buy" data-id="{{ product.id }}">
-            <span class="btn-text">Buy</span>
-            <span class="btn-spinner hidden"></span>
-        </button>
-
+            <!-- loading spinner /// -->
+            <button class="buy" data-id="{{ product.id }}">
+                <span class="btn-text">Buy</span>
+                <span class="btn-spinner hidden"></span>
+            </button>
+        </a>
     </div>
     {% endfor %}
 </div>
-
 {% endblock %}
