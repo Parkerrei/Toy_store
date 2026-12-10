@@ -68,10 +68,12 @@
         }
 
         main {
+
             border: 1px solid black;
             display: flex;
             justify-content: center;
             flex-direction: row;
+            width: 50%;
         }
 
         footer {
@@ -86,9 +88,30 @@
             color: black;
         }
 
+        .img-parent {
+            border: 1px solid black;
+        }
+
         .image {
             padding: 40px;
             margin: 5px;
+            border: 1px solid black;
+        }
+
+        .product-image {
+            border: 1px solid black;
+            width: auto;
+            object-fit: cover;
+        }
+
+        img {
+            width: 270px;
+            height: 270px;
+        }
+
+        .thumbnail {
+            height: 100%;
+            width: auto;
             border: 1px solid black;
         }
 
@@ -99,6 +122,10 @@
             justify-content: center;
             align-items: center;
             border: 1px solid black;
+        }
+
+        .btn-container {
+            flex: 1;
         }
     </style>
 </head>
@@ -178,12 +205,14 @@
     </div>
 
     <main>
-        <div class="image">
-            <div class="inner-img">
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+        <div class="img-parent">
+            <div class="image">
+                <div class="product-image">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                </div>
             </div>
             <div>
-                <img src="{{ product.image.url}}" alt="Additional Image" loading="lazy"
+                <img class="thumbnail" src="{{ product.image.url}}" alt="Additional Image" loading="lazy"
                     style="width: 50px; height: 50px; margin: 5px;">
             </div>
         </div>
@@ -195,12 +224,13 @@
                 <h2>{{ product.name }}</h2>
                 <h4>{{ product.description }}this is a sample description for the product.</h4>
             </div>
-
-            <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
-            <button class="buy" data-id="{{ product.id }}">
-                <span class="btn-text">Buy</span>
-                <span class="btn-spinner hidden"></span>
-            </button>
+            <div class="product-query-btns">
+                <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
+                <button class="buy" data-id="{{ product.id }}">
+                    <span class="btn-text">Buy</span>
+                    <span class="btn-spinner hidden"></span>
+                </button>
+            </div>
 
         </div>
     </main>
