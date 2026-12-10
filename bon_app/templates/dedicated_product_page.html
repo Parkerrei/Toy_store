@@ -7,368 +7,98 @@
     <title>Document</title>
 
     <style>
-        body {
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        * {
+            box-sizing: border-box;
             margin: 0;
-            font-family: var(--font);
-            background-color: var(--bg-main);
-            color: var(--text-primary);
+            padding: 0;
+
         }
 
-        /* 1. GLOBAL SYSTEM RESET & DESIGN TOKENS==========================================*/
-        :root {
-            --bg-main: #f1f3f7;
-            /* Sleek, modern obsidian black */
-            --bg-nav: #161B22;
-            /* Amazon dark-slate theme for high contrast */
-            --bg-surface: #21262D;
-            /* Card surfaces & secondary actions */
-            --bg-surface-hover: #2D333B;
-            /* Lightened slate for subtle hover states */
-            --accent: #FF9900;
-            /* Clean premium Amazon Amber accent */
-            --accent-hover: #FFB340;
-            /* Vibrant bright-orange hover feedback */
-            --text-primary: #F0F6FC;
-            /* Crisp off-white text for high legibility */
-            --text-muted: #8B949E;
-            /* Subdued gray for micro-copy and tags */
-            --border: #30363D;
-            /* Clean, thin charcoal segment borders */
-            --radius: 8px;
-            /* Contemporary soft rounded corners */
-            --font: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-
-        /*2. DYNAMIC MOBILE-FIRST NAV BAR (< 768px)==========================================*/
-        nav {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 12px;
-            align-items: center;
-            max-width: 1300px;
-            height: auto;
-            /* Overrides any fixed height */
-            min-height: 70px;
-            /* Safe minimum height */
-            padding: 12px 16px;
-            margin: 0 auto;
-        }
-
-        /* Store Branding Title */
-        nav h1 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            background: linear-gradient(135deg, #FFFFFF 40%, var(--accent) 100%);
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            grid-column: 1;
-        }
-
-        nav h1::after {
-            content: ".com";
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--accent);
-            -webkit-text-fill-color: var(--accent);
-            /* Fix override for clipped text gradient */
-        }
-
-        .welcome-msg {
-            font-size: 0.8rem;
-            color: var(--text-primary);
-            grid-column: 1;
-            margin-top: -8px;
-            font-weight: 400;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        /* Amazon Style Select Dropdown Elements */
-        nav select {
-            grid-column: 1 / span 2;
-            /* grid-row: 3; */
-            width: 100%;
-            height: 42px;
-            padding: 0 36px 0 14px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            background-color: #F8F9FA;
-            color: #1F2328;
-            border: none;
-            border-radius: 6px;
-            appearance: none;
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            background-size: 14px;
-            cursor: pointer;
-            outline: none;
-        }
-
-        nav select:focus {
-            box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.4);
-        }
-
-        /* Inline Navigation Action Links */
-        nav a {
-            display: inline-flex;
-            align-items: center;
+        body {
+            display: flex;
             justify-content: center;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 8px 12px;
-            border-radius: 4px;
-            height: 38px;
-            border: 1px solid transparent;
-        }
-
-        nav a:hover {
-            border-color: var(--text-muted);
-            background-color: rgba(255, 255, 255, 0.05);
-        }
-
-        /* Layout balancing for specific text options */
-        nav a#log-in {
-            display: none;
-        }
-
-        nav a#sign-up {
-            display: none;
-        }
-
-        /* Hidden on mobile displays to maximize space */
-
-        /* Fix the right-side buttons so they don't push select to Row 4 */
-        nav a#cart {
-            grid-column: 2;
-            grid-row: 1;
-            /* Only Row 1 instead of spanning 2 rows */
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        nav a#logout {
-            grid-column: 2;
-            grid-row: 2;
-            /* Sits cleanly in Row 2 next to .welcome-msg */
-            height: auto;
-            padding: 4px 12px;
-        }
-
-        nav a#cart:hover {
-            border: 1px solid rgba(255, 153, 0, 0.2);
-            /*background-color: rgba(255, 153, 0, 0.1);*/
-            /*border-color: var(--accent);*/
-        }
-
-        /*6. GRADUAL RESPONSIVE BREAKPOINTS (Tablets >=768px)==========================================*/
-        @media (min-width: 768px) {
-            #nav-container {
-                padding: 14px 24px;
-            }
-
-            nav {
-                display: flex;
-                /* Transforms structure into sleek inline line items */
-                flex-direction: row;
-                justify-content: flex-start;
-                gap: 16px;
-            }
-
-            nav h1 {
-                font-size: 1.6rem;
-            }
-
-            .welcome-msg {
-                margin: 0;
-                font-size: 0.85rem;
-            }
-
-            /* Dropdown search container morphs instantly to occupy maximum middle real estate */
-            nav select {
-                width: auto;
-                flex-grow: 1;
-                max-width: 550px;
-            }
-
-            nav a {
-                padding: 0 14px;
-            }
-
-            nav a#sign-up {
-                display: inline-flex;
-                /* Safely returns to screen layouts */
-            }
-
-            nav a#log-in {
-                display: inline-flex;
-                /* Safely returns to screen layouts */
-            }
-        }
-
-        /* ==========================================
-   7. LARGE SCREEN CONFIGURATIONS (Desktop >= 1200px)
-   ========================================== */
-        @media (min-width: 1200px) {
-            nav select {
-                max-width: 700px;
-                /* Sweeping layout allocation across big screen monitors */
-            }
-        }
-
-        dialog {
-            border: 1px solid grey;
-            border-radius: 5px;
-            margin-left: 45%;
-            margin-top: 40px;
-            padding: 8px;
-            background-color: #1f2937;
-            color: white;
-        }
-
-        dialog::backdrop {
-            background-color: rgba(0, 0, 0, 0.3);
-            /* Dim the background slightly */
-            backdrop-filter: blur(5px);
-            /* This blurs the background content */
-            transition: all 0.3s ease;
-            /* Smooth transition */
+            flex-direction: column;
+            align-items: center;
         }
 
         #nav-container {
+            padding: 18px;
             width: 100%;
-            background-color: var(--bg-nav);
-            padding: 12px 8px;
-            /* Sticky settings */
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            transition: transform 0.3s ease-in-out;
         }
 
-        /* FIX 1: Change from -200% to -100% so it clears exactly its own height */
-        .nav-hidden {
-            transform: translateY(-100%);
-        }
 
-        main {
-            position: relative;
-            top: 150px;
-            width: 100%;
+        nav {
+            padding: 18px;
+            overflow: hidden;
+            flex-wrap: wrap;
+            gap: 30px;
             display: flex;
             flex-direction: row;
             align-items: center;
             justify-content: center;
-            gap: 70px;
-            overflow: hidden;
-            flex-wrap: wrap;
-            height: auto;
+            box-sizing: border-box;
         }
 
-        @media (max-width : 768px) {
-            main {
-                position: relative;
-                top: 290px;
-                width: 100%;
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: center;
-                gap: 70px;
-                overflow: hidden;
-                flex-wrap: wrap;
-                height: auto;
-            }
-        }
-
-        .image {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background-color: rgba(230, 205, 209, 0.849);
-            padding: 40px;
+        select {
+            flex: 1;
+            width: 50%;
+            padding: 10px;
+            width: auto;
+            outline: none;
             border-radius: 5px;
-        }
-
-        .inner-img {
-            display: flex;
-            justify-content: center;
-            width: 300px;
-            height: 300px;
-            overflow: hidden;
-            border-radius: 5px;
-        }
-
-        .btn-container {
-            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-            line-height: 1;
-            position: relative;
-            background-color: white;
-            color: black;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding-top: 67px;
-            padding-bottom: 67px;
-            border: 1px solid rgba(230, 223, 223, 0.884);
-            border-radius: var(--radius);
-            /* top bottom lef right */
-            padding: 67px 67px 67px 67px;
-        }
-
-        button {
-            cursor: pointer;
-            border: none;
-            border-radius: var(--radius);
-            background-color: var(--accent);
-            padding: 8px;
-            width: 100%;
-            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
         }
 
         a {
+            display: inline-block;
+            /* Required for transform to work on <a> tags */
+            transition: transform 0.2s ease;
+            border: 1px solid transparent;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             text-decoration: none;
-            color: var(--accent);
+        }
+
+        a:hover {
+            transform: scale(1.08);
+            /* Grows visually without moving neighbors */
 
         }
 
-        .product-info {
-            justify-content: flex-start;
+        #cart {
+            color: rgb(117, 105, 82);
+        }
+
+        main {
+            border: 1px solid black;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
+            flex-direction: row;
         }
 
         footer {
-            width: 100%;
-            text-align: center;
-            padding: 20px;
-            background-color: var(--bg-nav);
-            color: var(--text-muted);
-            margin-top: auto;
+            border: 1px solid black;
         }
 
         .back-btn {
-            display: inline-block;
-            /* Treats the link like a solid box instead of loose text */
-            width: fit-content;
-            /* Border hugs the text tightly instead of stretching wide */
-            white-space: nowrap;
-            /* Prevents "Back" from wrapping onto two lines on small screens */
-            flex-shrink: 0;
-            /* Stops Flexbox from squishing the button when the screen shrinks */
-            align-self: center;
-            /* Prevents Flexbox from stretching the top/bottom border */
-            padding: 8px 16px;
-            /* Gives consistent, fixed spacing inside the border */
-            height: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: black;
+        }
+
+        .image {
+            padding: 40px;
+            margin: 5px;
+            border: 1px solid black;
+        }
+
+        .product-info {
+            margin: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid black;
         }
     </style>
 </head>
@@ -378,7 +108,14 @@
     <div id="nav-container">
         <nav>
             {% if not user.is_authenticated %}
-            <a class="back-btn" href="{% url 'main_page' %}">Back</a>
+            <a href="javascript:history.back()" class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"></path>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+
             <h4 class="welcome-msg">Hello, <strong><big>Guest</big></strong></h4>
             <a id="log-in" href="{% url 'logged' %}?next={{ request.get_full_path|urlencode }}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
@@ -404,10 +141,14 @@
                     <circle cx="8" cy="20" r="2" />
                 </svg>
             </a>
-
             {% else %}
-            <a class="back-btn" href="{% url 'main_page' %}">Back</a>
-
+            <a href="javascript:history.back()" class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"></path>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
             <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></strong></h4>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -454,11 +195,13 @@
                 <h2>{{ product.name }}</h2>
                 <h4>{{ product.description }}this is a sample description for the product.</h4>
             </div>
+
             <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
             <button class="buy" data-id="{{ product.id }}">
                 <span class="btn-text">Buy</span>
                 <span class="btn-spinner hidden"></span>
             </button>
+
         </div>
     </main>
 
