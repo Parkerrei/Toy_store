@@ -203,6 +203,33 @@
         .decrement-btn {
             border-radius: 50px;
         }
+
+        @media (max-width : 768px) {
+            main {
+                flex-direction: column;
+                width: 95%;
+                margin: 10px auto;
+            }
+
+            .img-parent .product-image {
+                width: 100%;
+            }
+
+            .product-image img {
+                width: 100%;
+                height: auto;
+            }
+
+            .btn-container {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .add-to-cart,
+            .buy {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
