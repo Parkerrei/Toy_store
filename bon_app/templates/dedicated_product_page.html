@@ -88,33 +88,34 @@
             color: black;
         }
 
+        /* this is parent wrapper of both thumnail and product image */
         .img-parent {
             border: 1px solid black;
         }
 
-        .image {
+        /* this is image wrapper */
+        .product-image {
             padding: 40px;
             margin: 5px;
-            border: 1px solid black;
-        }
-
-        .product-image {
             border: 1px solid black;
             width: auto;
             object-fit: cover;
         }
 
+        /* global image configuration */
         img {
             width: 270px;
             height: 270px;
         }
 
+        /* this is wrapper of thumbnail images */
         .thumbnail {
             height: 100%;
             width: auto;
             border: 1px solid black;
         }
 
+        /* this is inner parent wrapper of e.g(description , product image etc) */
         .product-info {
             margin: 5px;
             display: flex;
@@ -124,6 +125,7 @@
             border: 1px solid black;
         }
 
+        /* this is parent wrapper of both product-info and product-query btn which contains (buy , add to cart btn) */
         .btn-container {
             flex: 1;
         }
@@ -206,10 +208,8 @@
 
     <main>
         <div class="img-parent">
-            <div class="image">
-                <div class="product-image">
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
-                </div>
+            <div class="product-image">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
             </div>
             <div>
                 <img class="thumbnail" src="{{ product.image.url}}" alt="Additional Image" loading="lazy"
