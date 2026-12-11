@@ -7,6 +7,17 @@
     <title>Document</title>
 
     <style>
+        :root {
+            --bg: #FFF9FB;
+            --card: #FFFFFF;
+            --text: #1A1A1A;
+            --text-light: #6B6B6B;
+            --pink: #e42259d3;
+            --pink-light: #FFE3EC;
+            --yellow: #FFC93C;
+            --green: #00A651;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -68,7 +79,7 @@
         }
 
         main {
-
+            background-color: var(--text-light);
             border: 1px solid black;
             display: flex;
             justify-content: center;
@@ -117,7 +128,28 @@
 
         /* this is inner parent wrapper of e.g(description , product image etc) */
         .product-info {
+
             margin: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid black;
+            margin-top: 50px;
+            line-height: normal;
+        }
+
+        /* this is parent wrapper of both product-info and product-query btn which contains (buy , add to cart btn) */
+        .btn-container {
+            flex: 1;
+            position: relative;
+
+        }
+
+        .product-query-btns {
+            position: absolute;
+            bottom: 50px;
+            width: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -125,9 +157,16 @@
             border: 1px solid black;
         }
 
-        /* this is parent wrapper of both product-info and product-query btn which contains (buy , add to cart btn) */
-        .btn-container {
-            flex: 1;
+        button {
+            color: var(--text);
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .qty-controller {
+            display: flex;
+            flex-direction: row;
         }
     </style>
 </head>
@@ -225,6 +264,12 @@
                 <h4>{{ product.description }}this is a sample description for the product.</h4>
             </div>
             <div class="product-query-btns">
+                <div class="qty-controller">
+                    <button class="qty-btn decrement-btn" data-id="{{ detail.id }}" id="minus"><big>-</big>
+                    </button>
+                    <p id="qty-{{ detail.id }}" class="quantity-text">{{ detail.quantity }}</p>
+                    <button class="qty-btn increment-btn" data-id="{{ detail.id }}" id="plus">+</button>
+                </div>
                 <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
                 <button class="buy" data-id="{{ product.id }}">
                     <span class="btn-text">Buy</span>
