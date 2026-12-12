@@ -154,8 +154,6 @@
             margin: 5px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
             margin-top: 50px;
             line-height: normal;
         }
@@ -196,6 +194,7 @@
         }
 
         .inner-btn-parent {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
             border-radius: 20px;
             padding: 4px;
             display: flex;
@@ -220,13 +219,16 @@
         }
 
         .increment-btn {
-            background-color: #9e9a9a;
-            display: flex;
 
+            background-color: #9e9a9a;
+            border-radius: 25px;
+            border: none;
         }
 
         .decrement-btn {
             background-color: #9e9a9a;
+            border-radius: 25px;
+            border: none;
         }
 
         @media (max-width : 768px) {
@@ -400,7 +402,7 @@
             </div>
             <div class="product-query-btns">
                 <div class="qty-controller">
-                    <h4>quantity</h4>
+                    <h4>Quantity:</h4>
                     <div class="inner-btn-parent">
                         <button class="qty-btn decrement-btn" data-id="{{ detail.id }}" id="minus"><big>-</big>
                         </button>
