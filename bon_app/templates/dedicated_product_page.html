@@ -40,8 +40,8 @@
             width: 100%;
         }
 
-
         nav {
+            border: 1px solid black;
             padding: 18px;
             overflow: hidden;
             flex-wrap: wrap;
@@ -278,6 +278,19 @@
             font-family: Georgia, 'Times New Roman', Times, serif;
 
         }
+
+        .ribbon-icon {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid black;
+            color: rgb(238, 21, 57);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .inner-ribbon-parent {
+            display: flex;
+            flex-direction: column;
+        }
     </style>
 </head>
 
@@ -304,32 +317,31 @@
                 {% endif %}
                 {% endfor %}
             </select>
-            <h1>
-                Cherri
-                <span>
-                    <a href="/" class="brand-logo"
-                        style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
-                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
-                            style="transform: rotate(25deg);">
-                            <path d="M30 30C22 14 6 12 8 26C9.5 36 22 36 30 32Z" fill="#FF7EB9" />
-                            <path d="M34 30C42 14 58 12 56 26C54.5 36 42 36 34 32Z" fill="#FF7EB9" />
-                            <path d="M30 34C22 34 12 42 16 50C19 56 28 48 30 36Z" fill="#FFB3D9" />
-                            <path d="M34 34C42 34 52 42 48 50C45 56 36 48 34 36Z" fill="#FFB3D9" />
-                            <circle cx="17" cy="23" r="3" fill="#FFF0F6" />
-                            <circle cx="47" cy="23" r="3" fill="#FFF0F6" />
-                            <rect x="30" y="22" width="4" height="24" rx="2" fill="#9D174D" />
-                            <path d="M31 22C29 16 25 14 23 15" stroke="#9D174D" stroke-width="2"
-                                stroke-linecap="round" />
-                            <path d="M33 22C35 16 39 14 41 15" stroke="#9D174D" stroke-width="2"
-                                stroke-linecap="round" />
+            <div class="ribbon-icon">
+                <div class="inner-ribbon-parent">
+                    <h1>
+                        Cherri <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                            style="transform: rotate(20deg);">
+                            <!-- Ribbon Tails -->
+                            <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
+                            <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
+                            <!-- Left & Right Bow Loops -->
+                            <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
+                            <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
+                            <!-- Inner Loop Highlights -->
+                            <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
+                            <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
+                            <!-- Center Knot -->
+                            <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
                         </svg>
-                    </a>
-                </span> bonbon
-                </span>
-            </h1>
+                </div>
+                bonbon
+                </h1>
+            </div>
             <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}"
                 style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
+
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     class="lucide lucide-shopping-cart">
@@ -365,27 +377,24 @@
                 {% endif %}
                 {% endfor %}
             </select>
-
-            <h1>Cheri <span>
-                    <a href="/" class="brand-logo"
-                        style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
-                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
-                            style="transform: rotate(25deg);">
-                            <path d="M30 30C22 14 6 12 8 26C9.5 36 22 36 30 32Z" fill="#FF7EB9" />
-                            <path d="M34 30C42 14 58 12 56 26C54.5 36 42 36 34 32Z" fill="#FF7EB9" />
-                            <path d="M30 34C22 34 12 42 16 50C19 56 28 48 30 36Z" fill="#FFB3D9" />
-                            <path d="M34 34C42 34 52 42 48 50C45 56 36 48 34 36Z" fill="#FFB3D9" />
-                            <circle cx="17" cy="23" r="3" fill="#FFF0F6" />
-                            <circle cx="47" cy="23" r="3" fill="#FFF0F6" />
-                            <rect x="30" y="22" width="4" height="24" rx="2" fill="#9D174D" />
-                            <path d="M31 22C29 16 25 14 23 15" stroke="#9D174D" stroke-width="2"
-                                stroke-linecap="round" />
-                            <path d="M33 22C35 16 39 14 41 15" stroke="#9D174D" stroke-width="2"
-                                stroke-linecap="round" />
-                        </svg>
-                    </a>
-
-                </span> BonBon</h1>
+            <div class="ribbon-icon">
+                <h1>Cherri
+                    <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                        style="transform: rotate(20deg);">
+                        <!-- Ribbon Tails -->
+                        <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
+                        <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
+                        <!-- Left & Right Bow Loops -->
+                        <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
+                        <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
+                        <!-- Inner Loop Highlights -->
+                        <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
+                        <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
+                        <!-- Center Knot -->
+                        <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
+                    </svg>BonBon
+                </h1>
+            </div>
 
             <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}"
                 style="color: #f12b2bf3;text-decoration: none;">Sign Out</a>
