@@ -230,7 +230,6 @@
         }
 
         .increment-btn {
-
             background-color: #9e9a9a;
             border-radius: 25px;
             border: none;
@@ -281,20 +280,25 @@
 
         .brand-logo {
             display: inline-flex;
-            flex-direction: column;     /* Stacks .brand-top and .brand-bottom vertically */
-            align-items: center;        /* Centers "bon bon" underneath (use flex-start to left-align) */
-            line-height: 0.9;           /* Keeps the two lines close together */
+            flex-direction: column;
+            /* Stacks .brand-top and .brand-bottom vertically */
+            align-items: center;
+            /* Centers "bon bon" underneath (use flex-start to left-align) */
+            line-height: 0.9;
+            /* Keeps the two lines close together */
             margin: 0;
         }
 
         .brand-top {
             display: inline-flex;
             align-items: center;
-            gap: 6px;                    /* Space between "Cherri" and the ribbon */
+            gap: 6px;
+            /* Space between "Cherri" and the ribbon */
         }
 
         .brand-bottom {
-            color: rgba(245, 5, 45, 0.836);   /* Your red/pink color for "bon bon" */
+            color: rgba(245, 5, 45, 0.836);
+            /* Your red/pink color for "bon bon" */
         }
     </style>
 </head>
@@ -388,26 +392,29 @@
                 {% endfor %}
             </select>
             <div class="ribbon-icon">
-                <h1>Cherri
-                    <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
-                        style="transform: rotate(20deg);">
-                        <!-- Ribbon Tails -->
-                        <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
-                        <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
-                        <!-- Left & Right Bow Loops -->
-                        <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
-                        <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
-                        <!-- Inner Loop Highlights -->
-                        <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
-                        <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
-                        <!-- Center Knot -->
-                        <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
-                    </svg>
-                    <big>
+                <div class="inner-ribbon-parent">
 
-                        bon bon
-                    </big>
-                </h1>
+                    <h1 class="brand-logo">
+                        <span class="brand-top">
+                            Cherri
+                            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                                style="transform: rotate(20deg);">
+                                <!-- Ribbon Tails -->
+                                <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
+                                <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
+                                <!-- Left & Right Bow Loops -->
+                                <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
+                                <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
+                                <!-- Inner Loop Highlights -->
+                                <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
+                                <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
+                                <!-- Center Knot -->
+                                <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
+                            </svg>
+                        </span>
+                        <span class="brand-bottom">bon bon</span>
+                    </h1>
+                </div>
             </div>
 
             <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}"
