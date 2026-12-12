@@ -12,8 +12,8 @@
             --card: #FFFFFF;
             --text: #1A1A1A;
             --text-light: #6B6B6B;
-            --pink: #e42259d3;
-            --pink-light: #FFE3EC;
+            --pink: #f5d7e0d8;
+            --pink-light: #ffacc6ee;
             --yellow: #FFC93C;
             --green: #00A651;
         }
@@ -26,6 +26,7 @@
         }
 
         body {
+            background-color: var(--pink);
             display: flex;
             justify-content: center;
             flex-direction: column;
@@ -53,13 +54,23 @@
         }
 
         select {
+            border: 1px solid #cccccc;
+            /* Thin light grey border */
+            padding: 10px 12px;
+            /* Adds breathing room inside the box */
+            background-color: #ffffff;
+            outline: none;
+            /* Removes the harsh default focus ring on click */
             cursor: pointer;
             flex: 1;
             width: 50%;
-            padding: 10px;
+            /* padding: 10px; */
             width: auto;
-            outline: none;
-            border-radius: 5px;
+            border-radius: 25px;
+        }
+
+        h1 {
+            color: rgb(238, 21, 57);
         }
 
         a {
@@ -69,6 +80,8 @@
             border: 1px solid transparent;
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             text-decoration: none;
+            color: rgba(236, 12, 49, 0.973);
+            margin-top: 6px;
         }
 
         a:hover {
@@ -77,27 +90,29 @@
         }
 
         #cart {
-            color: rgb(117, 105, 82);
+            color: rgb(87, 86, 82);
         }
 
         main {
-            color: var(--text);
-            background-color: var(--text-light);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            background-color: var(--bg);
             display: flex;
             justify-content: center;
             flex-direction: row;
             width: 50%;
+            border: 1px solid rgb(243, 235, 235);
             border-radius: 5px;
             flex-wrap: wrap;
             overflow: hidden;
         }
 
         footer {
+            background-color: var(--pink-light);
             padding: 20px 0;
             width: 100%;
             text-align: center;
             margin-top: auto;
-            border: 1px solid black;
+            border: 1px solid rgb(243, 235, 235);
         }
 
         .back-btn {
@@ -159,7 +174,7 @@
             gap: 10px;
             width: 100%;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             justify-content: center;
             align-items: center;
         }
@@ -180,9 +195,17 @@
             transform: scale(1.05);
         }
 
-        .qty-controller {
+        .inner-btn-parent {
+            border-radius: 20px;
+            padding: 4px;
+            display: flex;
+            flex-direction: row;
+            gap: 14px;
             border: 1px solid grey;
-            border-radius: 10px;
+        }
+
+        /* second parernt class of - and + button for stock  */
+        .qty-controller {
             display: flex;
             flex-direction: row;
             box-sizing: border-box;
@@ -197,11 +220,13 @@
         }
 
         .increment-btn {
-            border-radius: 50px;
+            background-color: #9e9a9a;
+            display: flex;
+
         }
 
         .decrement-btn {
-            border-radius: 50px;
+            background-color: #9e9a9a;
         }
 
         @media (max-width : 768px) {
@@ -222,6 +247,23 @@
             .buy {
                 width: 100%;
             }
+        }
+
+        .add-to-cart {
+            background-color: rgb(216, 187, 19);
+            color: black;
+            border: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            border-radius: 20px;
+        }
+
+        .buy {
+            border-radius: 20px;
+            background-color: rgb(187, 47, 47);
+            color: white;
+            border: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+
         }
     </style>
 </head>
@@ -250,7 +292,27 @@
                 {% endfor %}
             </select>
             <h1>
-                Cherri bonbon
+                Cherri
+                <span>
+                    <a href="/" class="brand-logo"
+                        style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                            style="transform: rotate(25deg);">
+                            <path d="M30 30C22 14 6 12 8 26C9.5 36 22 36 30 32Z" fill="#FF7EB9" />
+                            <path d="M34 30C42 14 58 12 56 26C54.5 36 42 36 34 32Z" fill="#FF7EB9" />
+                            <path d="M30 34C22 34 12 42 16 50C19 56 28 48 30 36Z" fill="#FFB3D9" />
+                            <path d="M34 34C42 34 52 42 48 50C45 56 36 48 34 36Z" fill="#FFB3D9" />
+                            <circle cx="17" cy="23" r="3" fill="#FFF0F6" />
+                            <circle cx="47" cy="23" r="3" fill="#FFF0F6" />
+                            <rect x="30" y="22" width="4" height="24" rx="2" fill="#9D174D" />
+                            <path d="M31 22C29 16 25 14 23 15" stroke="#9D174D" stroke-width="2"
+                                stroke-linecap="round" />
+                            <path d="M33 22C35 16 39 14 41 15" stroke="#9D174D" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </span> bonbon
+                </span>
             </h1>
             <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}"
                 style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
@@ -291,10 +353,29 @@
                 {% endfor %}
             </select>
 
-            <h1>Cheri BonBon</h1>
+            <h1>Cheri <span>
+                    <a href="/" class="brand-logo"
+                        style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                            style="transform: rotate(25deg);">
+                            <path d="M30 30C22 14 6 12 8 26C9.5 36 22 36 30 32Z" fill="#FF7EB9" />
+                            <path d="M34 30C42 14 58 12 56 26C54.5 36 42 36 34 32Z" fill="#FF7EB9" />
+                            <path d="M30 34C22 34 12 42 16 50C19 56 28 48 30 36Z" fill="#FFB3D9" />
+                            <path d="M34 34C42 34 52 42 48 50C45 56 36 48 34 36Z" fill="#FFB3D9" />
+                            <circle cx="17" cy="23" r="3" fill="#FFF0F6" />
+                            <circle cx="47" cy="23" r="3" fill="#FFF0F6" />
+                            <rect x="30" y="22" width="4" height="24" rx="2" fill="#9D174D" />
+                            <path d="M31 22C29 16 25 14 23 15" stroke="#9D174D" stroke-width="2"
+                                stroke-linecap="round" />
+                            <path d="M33 22C35 16 39 14 41 15" stroke="#9D174D" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+
+                </span> BonBon</h1>
 
             <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}"
-                style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
+                style="color: #f12b2bf3;text-decoration: none;">Sign Out</a>
             {% endif %}
 
         </nav>
@@ -320,10 +401,12 @@
             <div class="product-query-btns">
                 <div class="qty-controller">
                     <h4>quantity</h4>
-                    <button class="qty-btn decrement-btn" data-id="{{ detail.id }}" id="minus"><big>-</big>
-                    </button>
-                    <p id="qty-{{ detail.id }}" class="quantity-text">{{ detail.quantity }}</p>
-                    <button class="qty-btn increment-btn" data-id="{{ detail.id }}" id="plus">+</button>
+                    <div class="inner-btn-parent">
+                        <button class="qty-btn decrement-btn" data-id="{{ detail.id }}" id="minus"><big>-</big>
+                        </button>
+                        <p id="qty-{{ detail.id }}" class="quantity-text">{{ detail.quantity }}</p>
+                        <button class="qty-btn increment-btn" data-id="{{ detail.id }}" id="plus">+</button>
+                    </div>
                 </div>
                 <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
                 <button class="buy" data-id="{{ product.id }}">
