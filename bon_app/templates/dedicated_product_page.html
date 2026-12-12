@@ -99,11 +99,12 @@
             display: flex;
             justify-content: center;
             flex-direction: row;
-            width: 50%;
+            width: 60%;
             border: 1px solid rgb(243, 235, 235);
             border-radius: 5px;
             flex-wrap: wrap;
             overflow: hidden;
+            padding: 15px;
         }
 
         footer {
@@ -144,6 +145,7 @@
         }
 
         .thumbnail {
+            margin-top: 1.6px;
             height: 70px;
             width: 70px;
             border: 1px solid rgba(46, 44, 44, 0.548);
@@ -170,11 +172,14 @@
             position: absolute;
             bottom: 50px;
             gap: 10px;
-            width: 100%;
+            width:fit-content   ;
             display: flex;
             flex-direction: row;
             justify-content: center;
             align-items: center;
+            flex-wrap: wrap;
+            overflow: hidden;
+            padding: 9px;
         }
 
         button {
@@ -186,7 +191,7 @@
             cursor: pointer;
             color: var(--text);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease ease-in;
         }
 
         button:hover {
