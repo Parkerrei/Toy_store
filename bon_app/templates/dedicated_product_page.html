@@ -98,8 +98,8 @@
             background-color: var(--bg);
             display: flex;
             justify-content: center;
-            flex-direction: row;
-            width: 60%;
+            width: auto;
+            height: fit-content;
             border: 1px solid rgb(243, 235, 235);
             border-radius: 5px;
             flex-wrap: wrap;
@@ -251,18 +251,14 @@
 
             main {
                 flex-direction: column;
-                width: 95%;
-                height: auto;
-                margin: 10px auto;
+                width: fit-content;
+                height: 100vh;
+                margin: 10px ;
             }
 
-            .btn-container {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .add-to-cart,
-            .buy {
+            .product-query-btns {
+                display: flex;
+                flex-direction: row;
                 width: 100%;
             }
         }
