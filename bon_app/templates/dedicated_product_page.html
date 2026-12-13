@@ -17,14 +17,15 @@
             --green: #00A651;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-
         }
 
         body {
+            overflow-x: hidden;
+            max-width: 100%;
             font-family: 'Quicksand', sans-serif;
             background-color: var(--pink);
             display: flex;
