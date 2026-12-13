@@ -154,23 +154,23 @@
         }
 
         /* this is inner parent wrapper of e.g(description , product image etc) */
-        .product-info {
-            margin: 5px;
+        /* .product-info { */
+        /* margin: 5px;
             display: flex;
             flex-direction: column;
             margin-top: 50px;
             line-height: 1.5;
-        }
+        } */
 
         /* this is parent wrapper of both product-info and product-query btn which contains (buy , add to cart btn) */
-        .btn-container {
+        /* .btn-container {
             flex: 1;
             position: relative;
             flex-wrap: wrap;
             overflow: hidden;
-        }
+        } */
 
-        .product-query-btns {
+        /* .product-query-btns {
             position: absolute;
             bottom: 50px;
             gap: 10px;
@@ -182,6 +182,45 @@
             flex-wrap: wrap;
             overflow: hidden;
             padding: 9px;
+        } */
+        .btn-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* Keeps info at the top and buttons near the bottom */
+            gap: 20px;
+            /* Guarantees a minimum 20px gap so they NEVER overlap */
+            padding: 10px;
+        }
+
+        .product-info {
+            margin: 20px 5px 0 5px;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        .product-query-btns {
+            position: static;
+            /* Removes absolute positioning so it stays in normal flow */
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 0;
+        }
+
+        .qty-controller {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            box-sizing: border-box;
+            gap: 10px;
+            width: 100%;
+            padding: 3px;
         }
 
         button {
@@ -211,14 +250,14 @@
         }
 
         /* second parernt class of - and + button for stock  */
-        .qty-controller {
+        /* .qty-controller {
             display: flex;
             flex-direction: row;
             box-sizing: border-box;
             gap: 10px;
             width: 100%;
             padding: 3px;
-        }
+        } */
 
         h4 {
             margin-top: 10px;
@@ -247,19 +286,28 @@
             border: none;
         }
 
-        @media (max-width : 768px) {
+        @media (max-width: 768px) {
+            .btn-container {
+                width: 100%;
+                flex: none;
+            }
 
-            main {
-                flex-direction: column;
-                width: fit-content;
-                height: 100vh;
+            .product-info {
+                margin-top: 10px;
             }
 
             .product-query-btns {
-                display: flex;
-                flex-direction: row;
+                position: static;
+                width: 100%;
+            }
+
+            .add-to-cart,
+            .buy {
+                flex: 1 1 130px;
+                /* Sits side-by-side around 360px+, stacks cleanly below 320px */
             }
         }
+
 
         .add-to-cart {
             background-color: rgb(216, 187, 19);
