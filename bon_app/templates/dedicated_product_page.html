@@ -162,27 +162,14 @@
             line-height: 1.5;
         } */
 
-        /* this is parent wrapper of both product-info and product-query btn which contains (buy , add to cart btn) */
-        /* .btn-container {
-            flex: 1;
-            position: relative;
-            flex-wrap: wrap;
-            overflow: hidden;
-        } */
-
-        /* .product-query-btns {
-            position: absolute;
-            bottom: 50px;
-            gap: 10px;
-            width: fit-content;
+        .product-info {
+            margin: 20px 5px 0 5px;
             display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            overflow: hidden;
-            padding: 9px;
-        } */
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        /* this is parent wrapper of both product-info and product-query btn which contains (buy , add to cart btn) */
         .btn-container {
             flex: 1;
             display: flex;
@@ -192,13 +179,6 @@
             gap: 20px;
             /* Guarantees a minimum 20px gap so they NEVER overlap */
             padding: 10px;
-        }
-
-        .product-info {
-            margin: 20px 5px 0 5px;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.5;
         }
 
         .product-query-btns {
@@ -213,6 +193,7 @@
             padding: 9px 0;
         }
 
+        /* second parernt class of - and + button for stock  */
         .qty-controller {
             display: flex;
             flex-direction: row;
@@ -249,15 +230,6 @@
             border: 1px solid grey;
         }
 
-        /* second parernt class of - and + button for stock  */
-        /* .qty-controller {
-            display: flex;
-            flex-direction: row;
-            box-sizing: border-box;
-            gap: 10px;
-            width: 100%;
-            padding: 3px;
-        } */
 
         h4 {
             margin-top: 10px;
