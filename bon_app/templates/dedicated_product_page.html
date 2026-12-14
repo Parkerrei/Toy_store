@@ -347,6 +347,21 @@
         dialog::backdrop {
             background-color: rgba(0, 0, 0, 0.35);
         }
+
+        select option {
+            background-color: #FFF9FB;
+            /* Matches your --bg soft pink-white */
+            color: #f7278f;
+            /* Dark readable text */
+            padding: 10px;
+        }
+
+        select:focus,
+        select:open {
+            border: 2px solid #ffacc6ee;
+            /* Matches your --pink-light */
+            box-shadow: 0 0 8px rgba(255, 172, 198, 0.5);
+        }
     </style>
 </head>
 
