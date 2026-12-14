@@ -162,7 +162,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         # check if next parameter exist in body and also prevent open redirect attack
         if not next_url or not url_has_allowed_host_and_scheme(
                     url = next_url,
-                    allowed_hosts=request.get_host(),
+                    allowed_hosts={request.get_host()},
                     require_https=request.is_secure()):
             product = get_object_or_404(Product,id=productId)
             next_url = reverse('dedicated_product_page',kwargs={'slug':product.slug})
