@@ -494,6 +494,8 @@
 
         addToCartButton.addEventListener('click', function () {
             addToCartButton.disabled = true;
+            const originalContent = addToCartButton.textContent
+            addToCartButton.textContent = 'Processing ...'
             const productId = this.getAttribute('data-id');
             fetch(`/add_to_cart/${productId}/`, {
                 method: 'POST',
@@ -523,11 +525,17 @@
                         }, 3000);
                         alert('Failed to add product to cart.');
                     }
+                }).catch(() => {
+                    dialog.textContent = 'something went wrong'
+                    dialog.showModal();
+                    setTimeout(() => {
+                        dialog.close();
+                    }, 3000);
                 })
-                .catch(error => console.error('Error:', error));
-        }).finally(() => {
-
-            addToCartButton.disabled = false;
+                .finally(() => {
+                    addToCartButton.textContent = originalContent
+                    addToCartButton.disabled = false;
+                })
         });
 
     });
