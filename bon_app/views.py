@@ -16,6 +16,7 @@ import uuid # universal unique identifier for generating unique receipt IDs
 import time
 from django.core.cache import cache
 from django.views.decorators.http import require_POST
+from django.urls import reverse
 
 # User signup view
 def signup_user(request):
@@ -155,8 +156,18 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
     
     # 2: Ensure user is authenticated before proceeding
     if not request.user.is_authenticated:
-        next_url = '/'
-        login_url = f"/logged/?next={next_url}"
+        data = json.loads(request.body or {})
+        next_url = data.get('next')
+
+        # check if next parameter exist in body and also prevent open redirect attack
+        if not next_url or not url_has_allowed_host_and_scheme(
+                    url = next_url,
+                    allowed_hosts=request.get_host(),
+                    require_https=request.is_secure()):
+            product = get_object_or_404(Product,id=productId)
+            next_url = reverse('dedicated_product_page',kwargs={'slug':product.slug})
+        
+        login_url = f"{reverse('logged')}?next={next_url}"
         
         # 2: Return a json response with 401 Unauthorized and the login url for the frontend to redirect the user
         return JsonResponse({'authenticated':False,
