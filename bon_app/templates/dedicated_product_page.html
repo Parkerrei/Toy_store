@@ -312,6 +312,31 @@
             color: rgba(245, 5, 45, 0.836);
             /* Your red/pink color for "bon bon" */
         }
+
+        dialog {
+            /* Let height grow with the text, while keeping a clean width range */
+            width: fit-content;
+            min-width: 260px;
+            max-width: 420px;
+
+            /* Give the backend message plenty of breathing room */
+            padding: 18px 24px;
+            border: none;
+            border-radius: 10px;
+
+            /* Typography & alignment */
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            color: #222;
+            background-color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Optional: Dim the background slightly when the dialog opens */
+        dialog::backdrop {
+            background-color: rgba(0, 0, 0, 0.35);
+        }
     </style>
 </head>
 
