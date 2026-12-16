@@ -197,17 +197,6 @@
             padding: 9px 0;
         }
 
-        /* second parernt class of - and + button for stock  */
-        .qty-controller {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            box-sizing: border-box;
-            gap: 10px;
-            width: 100%;
-            padding: 3px;
-        }
-
         button {
             border: 1px solid grey;
             border-radius: 5px;
@@ -234,7 +223,6 @@
             border: 1px solid grey;
         }
 
-
         h4 {
             margin: 0;
             color: rgba(236, 12, 49, 0.973);
@@ -245,22 +233,6 @@
         h3 {
             font-family: 'Times New Roman', Times, serif;
             font-size: xx-large;
-        }
-
-        .increment-btn {
-            background-color: #9e9a9a;
-            border-radius: 25px;
-            border: none;
-            width: 32px;
-            height: 32px;
-        }
-
-        .decrement-btn {
-            width: 32px;
-            height: 32px;
-            background-color: #9e9a9a;
-            border-radius: 25px;
-            border: none;
         }
 
         @media (max-width: 768px) {
@@ -518,14 +490,6 @@
                 <h4>{{ product.description }}this is a sample description for the product.</h4>
             </div>
             <div class="product-query-btns">
-                <div class="qty-controller">
-                    <h4>Quantity:</h4>
-                    <div class="inner-btn-parent">
-                        <button class="qty-btn decrement-btn" data-id="{{ detail.id }}" id="minus">-</button>
-                        <p id="qty-{{ detail.id }}" class="quantity-text">{{ detail.quantity }}</p>
-                        <button class="qty-btn increment-btn" data-id="{{ detail.id }}" id="plus">+</button>
-                    </div>
-                </div>
                 <button class="add-to-cart" data-id="{{ product.id }}">Add to Cart</button>
                 <button class="buy" data-id="{{ product.id }}">
                     <span class="btn-text">Buy</span>
