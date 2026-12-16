@@ -38,3 +38,13 @@ class logged_in(forms.Form):
     username = forms.CharField(max_length=140) 
     password = forms.CharField(widget=forms.PasswordInput(attrs={'placeholder':'password','required':'required'}))
 
+
+class ReviewCommentForm(forms.Form):
+    comment = forms.CharField(
+        max_length=1000,
+        required=False,  # Lets users submit just a star rating if they skip typing
+        widget=forms.Textarea(attrs={
+            'rows': 4,
+            'placeholder': 'Please review and rate our Product'
+        })
+    )
