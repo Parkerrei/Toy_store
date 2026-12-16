@@ -82,9 +82,6 @@ class CartItem(models.Model):
 
     class Meta:
         unique_together = (('user_cart','product'))
-        indexes = [
-            models.Index(fields=['user_cart','product'])
-        ] 
 
     def __str__(self):
         return f"\nproduct_quantity: {self.quantity}\nname: {self.product.name}\nid: {self.id}"
