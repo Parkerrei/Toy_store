@@ -4,7 +4,7 @@
 from django.utils.text import slugify
 from django.db import models
 from django.contrib.auth.models import User
-
+from django.core.validators import MinValueValidator , MaxValueValidator
 class Category(models.Model):
     name = models.CharField(max_length=100)
     description = models.CharField(max_length=400,null=True)   
@@ -93,4 +93,12 @@ class CartItem(models.Model):
     def get_subtotal(self):
         return self.product.price * self.quantity
 
-   
+class Review(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='review')
+    product = models.ForeignKey(Product,on_delete=models.CASCADE,related_name='review')
+    created_at = models.DateTimeField(auto_now_add=True)
+    comment = models.TextField(blank=True)
+    ratings = models.IntegerField(validators=[MinValueValidator(1) , MaxValueValidator(5)])
+    
+    class Meta: 
+        unique_together = ('product', 'user')  # prevents 1 user from spamming multiple reviews
