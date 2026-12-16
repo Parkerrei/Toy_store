@@ -556,4 +556,6 @@ def decrement_item(request, productId):
         return JsonResponse({'error': f'Internal server error: {str(e)}'}, status=500)
 
 def review_page(request):
+    categories = Category.objects.all()
+    product = Product.objects
     return render(request,'review.html')
