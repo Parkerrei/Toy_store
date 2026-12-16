@@ -265,7 +265,7 @@ def category_products_view(request, slug):
     })
 
 def dedicated_product_page(request,slug):
-    product = get_object_or_404(Product.objects.prefetch_related('images'),slug=slug)
+    product = get_object_or_404(Product.objects.prefetch_related('images','review'),slug=slug)
     categories = Category.objects.all()
     return render(request,'dedicated_product_page.html',{'product':product,'categories':categories})
 
@@ -514,6 +514,7 @@ def increment_item(request,productId):
 
 # Decrement item quantity in cart view with database-level locking
 def decrement_item(request, productId):
+
     if request.method != 'POST':
         return JsonResponse({'error': 'Method not allowed'}, status=405)    
     try:
@@ -553,3 +554,6 @@ def decrement_item(request, productId):
         import traceback
         print(traceback.format_exc()) 
         return JsonResponse({'error': f'Internal server error: {str(e)}'}, status=500)
+
+def review_page(request):
+    return render(request,'review.html')
