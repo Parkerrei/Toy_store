@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --bg: #FFF9FB;
+            --card: #FFFFFF;
+            --text: #1A1A1A;
+            --text-light: #6B6B6B;
+            --pink: #f5d7e0d8;
+            --pink-light: #ffacc6ee;
+            --yellow: #FFC93C;
+            --green: #00A651;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            max-width: 100%;
+            width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        html,
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pink);
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #nav-container {
+            padding: 0;
+            width: 100%;
+        }
+
+        nav {
+            margin: 0 auto;
+            max-width: 1200px;
+            width: 100%;
+            padding: 14px 24px;
+            overflow: hidden;
+            flex-wrap: wrap;
+            gap: 24px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        select {
+            width: 100%;
+            max-width: 500px;
+            flex: 1 1 260px;
+            border: 1px solid #cccccc;
+            padding: 10px 16px;
+            background-color: #ffffff;
+            outline: none;
+            cursor: pointer;
+            max-width: 100%;
+            border-radius: 25px;
+        }
+
+        select option {
+            background-color: #FFF9FB;
+            /* Matches your --bg soft pink-white */
+            color: #187fe0;
+            /* Dark readable text */
+            padding: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-transform: capitalize;
+        }
+
+        select:focus,
+        select:open {
+            border: 1px solid #ffacc6ee;
+            /* Matches your --pink-light */
+            box-shadow: 0 0 8px rgba(255, 172, 198, 0.5);
+        }
+
+        h1 {
+            color: rgba(245, 5, 45, 0.836);
+            font-size: xx-large;
+        }
+
+        a {
+            display: inline-block;
+            /* Required for transform to work on <a> tags */
+            transition: transform 0.2s ease;
+            border: 1px solid transparent;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            text-decoration: none;
+            color: rgba(236, 12, 49, 0.973);
+            margin-top: 6px;
+        }
+
+        a:hover {
+            transform: scale(1.08);
+            /* Grows visually without moving neighbors */
+        }
+
+        main {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 92%;
+            max-width: 960px;
+            margin: 10px auto 30px auto;
+            border: 1px solid rgb(243, 235, 235);
+            border-radius: 5px;
+            flex-wrap: wrap;
+            padding: 15px;
+        }
+
+        footer {
+            background-color: var(--pink-light);
+            padding: 20px 0;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+            border: 1px solid rgb(243, 235, 235);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: black;
+        }
+
+        /* this is image wrapper */
+        .product-image {
+            object-fit: cover;
+            padding: 20px;
+            margin: 5px;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        /* global image configuration */
+        img {
+            width: 270px;
+            height: 270px;
+        }
+
+        .thumbnail-img {
+            border: 1px solid rgb(230, 222, 222);
+            height: fit-content;
+            border-radius: 5px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+
+        }
+
+        .thumbnail {
+            border-radius: 6px;
+            margin: 4px;
+            height: 70px;
+            width: 70px;
+            border: 1px solid rgba(124, 123, 123, 0.548);
+        }
+
+        @media (max-width: 768px) {
+            .btn-container {
+                width: 100%;
+                flex: none;
+            }
+
+            .product-info {
+                margin-top: 10px;
+            }
+
+            .product-query-btns {
+                position: static;
+                width: 100%;
+            }
+
+            .add-to-cart,
+            .buy {
+                flex: 1 1 130px;
+                /* Sits side-by-side around 360px+, stacks cleanly below 320px */
+            }
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            flex-direction: column;
+            /* Stacks .brand-top and .brand-bottom vertically */
+            align-items: center;
+            /* Centers "bon bon" underneath (use flex-start to left-align) */
+            line-height: 0.9;
+            /* Keeps the two lines close together */
+            margin: 0;
+        }
+
+        .brand-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            /* Space between "Cherri" and the ribbon */
+        }
+
+        .brand-bottom {
+            color: rgba(245, 5, 45, 0.836);
+            /* Your red/pink color for "bon bon" */
+        }
+
+        dialog {
+            /* Let height grow with the text, while keeping a clean width range */
+            width: fit-content;
+            min-width: 260px;
+            max-width: 420px;
+
+            /* Give the backend message plenty of breathing room */
+            padding: 18px 24px;
+            border: none;
+            border-radius: 10px;
+
+            /* Typography & alignment */
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            color: #222;
+            background-color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Optional: Dim the background slightly when the dialog opens */
+        dialog::backdrop {
+            background-color: rgba(0, 0, 0, 0.35);
+        }
+
+        .img-parent {
+            border: 1px solid rgb(219, 217, 217);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+
+        }
+
+        h4 {
+            margin: 0;
+            color: rgba(236, 12, 49, 0.973);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div id="nav-container">
+        <nav>
+            {% if not user.is_authenticated %}
+            <a href="javascript:history.back()" class="back-btn">
+                <svg style="color: rgba(236, 12, 49, 0.973);" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"></path>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+
+            <h4 class="welcome-msg">Hello, <strong><big>Guest</big></strong></h4>
+            <a id="log-in" href="{% url 'logged' %}?next={{ request.get_full_path|urlencode }}">log in</a>
+            <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
+            <select name="" id="" onchange="if (this.value) location.href = this.value;">
+                {% for category in categories %}
+                {% if category.slug %}
+                <option value="{% url 'category_products_view' category.slug %}">{{ category.name }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            <div class="ribbon-icon">
+                <div class="inner-ribbon-parent">
+                    <a href="{% url 'main_page' %}">
+                        <h1 class="brand-logo">
+                            <span>
+                                Cherri
+                                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                                    style="transform: rotate(20deg);">
+                                    <!-- Ribbon Tails -->
+                                    <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
+                                    <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
+                                    <!-- Left & Right Bow Loops -->
+                                    <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
+                                    <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
+                                    <!-- Inner Loop Highlights -->
+                                    <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
+                                    <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
+                                    <!-- Center Knot -->
+                                    <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
+                                </svg>
+                            </span>
+                            <span class="brand-bottom">
+                                bon bon
+                            </span>
+                        </h1>
+                    </a>
+                </div>
+            </div>
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}"
+                style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
+            <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
+
+                <svg style="color: rgba(236, 12, 49, 0.973);" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                    <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+                    <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+                    <circle cx="18" cy="20" r="2" />
+                    <circle cx="8" cy="20" r="2" />
+                </svg>
+            </a>
+            {% else %}
+            <a href="javascript:history.back()" class="back-btn">
+                <svg style="color: rgba(236, 12, 49, 0.973);" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"></path>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+            <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></strong></h4>
+            <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
+                <svg style="color: rgba(236, 12, 49, 0.973);" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                    <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+                    <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+                    <circle cx="18" cy="20" r="2" />
+                    <circle cx="8" cy="20" r="2" />
+                </svg>
+            </a>
+            <select name="" id="" onchange="if (this.value) location.href = this.value;">
+                {% for category in categories %}
+                {% if category.slug %}
+                <option value="{% url 'category_products_view' category.slug %}">{{ category.name }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            <div class="ribbon-icon">
+                <div class="inner-ribbon-parent">
+
+                    <a href="{% url 'main_page' %}">
+                        <h1 class="brand-logo">
+                            <span class="brand-top">
+                                Cherri
+
+                                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                                    style="transform: rotate(20deg);">
+                                    <!-- Ribbon Tails -->
+                                    <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
+                                    <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
+                                    <!-- Left & Right Bow Loops -->
+                                    <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
+                                    <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
+                                    <!-- Inner Loop Highlights -->
+                                    <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
+                                    <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
+                                    <!-- Center Knot -->
+                                    <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
+                                </svg>
+                            </span>
+                            <span class="brand-bottom">bon bon</span>
+                        </h1>
+                    </a>
+                </div>
+            </div>
+
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}"
+                style="color: #f12b2bf3;text-decoration: none;">Sign Out</a>
+            {% endif %}
+
+        </nav>
+    </div>
+    <main>
+        <div class="img-parent">
+            <div class="product-image">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                <div class="thumbnail-img">
+                    <img class="thumbnail" src="{{ product.image.url}}" alt="Additional Image" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
+    </footer>
+    <dialog></dialog>
+</body>
+
+</html>
