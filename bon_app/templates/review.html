@@ -160,23 +160,6 @@
             height: 270px;
         }
 
-        .thumbnail-img {
-            border: 1px solid rgb(230, 222, 222);
-            height: fit-content;
-            border-radius: 5px;
-            object-fit: cover;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-
-        }
-
-        .thumbnail {
-            border-radius: 6px;
-            margin: 4px;
-            height: 70px;
-            width: 70px;
-            border: 1px solid rgba(124, 123, 123, 0.548);
-        }
-
         @media (max-width: 768px) {
             .btn-container {
                 width: 100%;
@@ -259,7 +242,6 @@
             color: rgba(236, 12, 49, 0.973);
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
         }
-
     </style>
 </head>
 
@@ -390,14 +372,21 @@
     <main>
         <div class="img-parent">
             <div class="product-image">
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
-                <div class="thumbnail-img">
-                    <img class="thumbnail" src="{{ product.image.url}}" alt="Additional Image" loading="lazy">
-                </div>
+                <img src="{{ product.image.url }}" alt="no product" loading="lazy">
             </div>
         </div>
     </main>
+    <form method="POST">
+        {% csrf_token %}
 
+        <!-- Star inputs here -->
+
+        <label for="comment">Write your review:</label>
+        <textarea id="comment" name="comment" rows="4" maxlength="1000"
+            placeholder="What did you or your kids think about this toy?"></textarea>
+
+        <button type="submit">Submit Review</button>
+    </form>
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
     </footer>
