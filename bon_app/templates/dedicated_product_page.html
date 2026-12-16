@@ -76,6 +76,22 @@
             border-radius: 25px;
         }
 
+        select option {
+            background-color: #FFF9FB;
+            /* Matches your --bg soft pink-white */
+            color: #187fe0;
+            /* Dark readable text */
+            padding: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        select:focus,
+        select:open {
+            border: 1px solid #ffacc6ee;
+            /* Matches your --pink-light */
+            box-shadow: 0 0 8px rgba(255, 172, 198, 0.5);
+        }
+
         h1 {
             color: rgba(245, 5, 45, 0.836);
             font-size: xx-large;
@@ -320,21 +336,6 @@
         /* Optional: Dim the background slightly when the dialog opens */
         dialog::backdrop {
             background-color: rgba(0, 0, 0, 0.35);
-        }
-
-        select option {
-            background-color: #FFF9FB;
-            /* Matches your --bg soft pink-white */
-            color: #f7278f;
-            /* Dark readable text */
-            padding: 10px;
-        }
-
-        select:focus,
-        select:open {
-            border: 2px solid #ffacc6ee;
-            /* Matches your --pink-light */
-            box-shadow: 0 0 8px rgba(255, 172, 198, 0.5);
         }
 
         .img-parent {
