@@ -91,7 +91,7 @@ class CartItem(models.Model):
         return self.product.price * self.quantity
 
 class Review(models.Model):
-    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='review')
+    user = models.ForeignKey(User,on_delete=models.CASCADE)
     product = models.ForeignKey(Product,on_delete=models.CASCADE,related_name='review')
     created_at = models.DateTimeField(auto_now_add=True)
     comment = models.TextField(blank=True)
