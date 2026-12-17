@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from .forms import UserForm,logged_in
+from .forms import UserForm,logged_in,ReviewCommentForm
 from django.contrib.auth import authenticate,login,logout
 import razorpay
 from django.conf import settings
@@ -558,4 +558,5 @@ def decrement_item(request, productId):
 def review_page(request):
     categories = Category.objects.all()
     # product = get_object_or_404(Product)
-    return render(request,'review.html',{'categories':categories})
+    form = ReviewCommentForm()
+    return render(request,'review.html',{'form':form,'categories':categories})
