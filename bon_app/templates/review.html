@@ -405,6 +405,7 @@
         {% csrf_token %}
 
         {{ form.comment }}
+        {{ form.error }}
         <button type="submit">Submit</button>
     </form>
     <footer>
