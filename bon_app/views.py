@@ -265,9 +265,10 @@ def category_products_view(request, slug):
     })
 
 def dedicated_product_page(request,slug):
-    product = get_object_or_404(Product.objects.prefetch_related('images','review'),slug=slug)
+    product = get_object_or_404(Product.objects.prefetch_related('images'),slug=slug)
     categories = Category.objects.all()
     return render(request,'dedicated_product_page.html',{'product':product,'categories':categories})
+
 
 # User logout view
 def user_log_out(request):
@@ -555,8 +556,8 @@ def decrement_item(request, productId):
         print(traceback.format_exc()) 
         return JsonResponse({'error': f'Internal server error: {str(e)}'}, status=500)
 
-def review_page(request):
+def review_page(request,slug):
     categories = Category.objects.all()
-    # product = get_object_or_404(Product)
+    product = get_object_or_404(Product.objects.only('image'),slug=slug)
     form = ReviewCommentForm()
-    return render(request,'review.html',{'form':form,'categories':categories})
+    return render(request,'review.html',{'form':form,'categories':categories,'product':product})
