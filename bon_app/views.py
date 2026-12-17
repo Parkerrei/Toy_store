@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.http import JsonResponse
-from .models import Category,Product,CartItem,Order,OrderItems,Payment,ProductImages
+from .models import Category,Product,CartItem,Order,OrderItems,Payment,ProductImages,Review
 from django.db import transaction
 from django.db.models import F,Sum,When,Case,PositiveBigIntegerField
 import json
@@ -559,5 +559,9 @@ def decrement_item(request, productId):
 def review_page(request,slug):
     categories = Category.objects.all()
     product = get_object_or_404(Product.objects.only('image'),slug=slug)
+    if request.method == 'POST':
+        comment = request.POST.get('comment')
+        Review.objects.create(comment=comment)
+        Review.save()
     form = ReviewCommentForm()
     return render(request,'review.html',{'form':form,'categories':categories,'product':product})
