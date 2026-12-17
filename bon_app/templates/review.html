@@ -257,9 +257,10 @@
             border-radius: 5px;
             border: 1px solid rgb(187, 185, 185);
             outline: none;
+            resize: none;
         }
 
-        #submit-review {
+        button {
             margin-top: 5px;
             padding: 5px;
             border: 1px solid rgb(187, 185, 185);
@@ -403,13 +404,8 @@
     <form method="POST">
         {% csrf_token %}
 
-        <!-- Star inputs here -->
-
-        <label for="comment">Write your review:</label>
-        <textarea id="comment" name="comment" rows="4" maxlength="1000"
-            placeholder="Please review and rate our product"></textarea>
-
-        <button id="submit-review" type="submit">Submit Review</button>
+        {{ form.comment }}
+        <button type="submit">Submit</button>
     </form>
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
