@@ -561,7 +561,8 @@ def review_page(request,slug):
     product = get_object_or_404(Product.objects.only('image'),slug=slug)
     if request.method == 'POST':
         comment = request.POST.get('comment')
-        Review.objects.create(comment=comment)
+        Review.objects.create(comment=comment,user=request.user,product=product)
         Review.save()
+        print(comment)
     form = ReviewCommentForm()
     return render(request,'review.html',{'form':form,'categories':categories,'product':product})
