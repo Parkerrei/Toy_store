@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
+from .models import Review
 
 class UserForm(forms.ModelForm):
     password = forms.CharField(widget=forms.PasswordInput(attrs={'placeholder':'password','required':'required'}))
@@ -39,12 +40,14 @@ class logged_in(forms.Form):
     password = forms.CharField(widget=forms.PasswordInput(attrs={'placeholder':'password','required':'required'}))
 
 
-class ReviewCommentForm(forms.Form):
-    comment = forms.CharField(
-        max_length=1000,
-        required=False,  # Lets users submit just a star rating if they skip typing
-        widget=forms.Textarea(attrs={
-            'rows': 4,
-            'placeholder': 'Please review and rate our Product'
-        })
-    )
+class ReviewCommentForm(forms.ModelForm):
+    class Meta:
+        model = Review    
+        fields = ['comment']
+        widget = {
+            'comment': forms.Textarea(attrs={
+                'maxlength': 1000,
+                'placeholder': 'Write your review here...',
+                'rows': 4,
+            }),
+        }
