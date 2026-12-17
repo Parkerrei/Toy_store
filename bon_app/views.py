@@ -558,11 +558,15 @@ def decrement_item(request, productId):
 
 def review_page(request,slug):
     categories = Category.objects.all()
-    product = get_object_or_404(Product.objects.only('image'),slug=slug)
+    product = Product.objects.filter(image=slug).first()
     if request.method == 'POST':
-        comment = request.POST.get('comment')
-        Review.objects.create(comment=comment,user=request.user,product=product)
-        Review.save()
-        print(comment)
+        review_form = ReviewCommentForm(request.POST)
+        if not review_form.is_valid():
+            return render(request,'review.html',{'form':review_form,'categories':categories,'product':product})
+        review = review_form.save(commit=False)
+        review.product = product
+        review.user = request.user
+        review.save()
+        return redirect('review_page',slug=product.slug)
     form = ReviewCommentForm()
     return render(request,'review.html',{'form':form,'categories':categories,'product':product})
