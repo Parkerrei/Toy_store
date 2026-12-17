@@ -351,7 +351,7 @@
 
     <div id="nav-container">
         <nav>
-            <a href="{% url 'review_page' %}">Review</a>
+            <a href="{% url 'review_page' product.slug %}">Review</a>
             {% if not user.is_authenticated %}
             <a href="javascript:history.back()" class="back-btn">
                 <svg style="color: rgba(236, 12, 49, 0.973);" width="20" height="20" viewBox="0 0 24 24" fill="none"
