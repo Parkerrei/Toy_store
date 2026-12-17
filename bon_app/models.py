@@ -95,7 +95,7 @@ class Review(models.Model):
     product = models.ForeignKey(Product,on_delete=models.CASCADE,related_name='review')
     created_at = models.DateTimeField(auto_now_add=True)
     comment = models.TextField(blank=True,max_length=1000)
-    ratings = models.IntegerField(validators=[MinValueValidator(1) , MaxValueValidator(5)])
+    ratings = models.IntegerField(null=True,blank=True,validators=[MinValueValidator(1) , MaxValueValidator(5)])
     
     class Meta: 
         unique_together = ('product', 'user')  # prevents 1 user from spamming multiple reviews
