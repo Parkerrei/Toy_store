@@ -553,9 +553,9 @@
         </div>
     </main>
 
-    <section class="review_container">
+    {% for r in product.review.all %}
+    <section class="review_container" data-has-reviews="{% if r.review.all %} true {% else %} false">
         <h2><span>cherri family</span> loves it</h2>
-        {% for r in product.review.all %}
         <article class="user_review_cont">
             <div class="review_header">
                 <strong>{{ r.user }}</strong>
@@ -565,8 +565,9 @@
             </div>
             <p class="review_comment">{{ r.comment }}</p>
         </article>
-        {% endfor %}
     </section>
+    {% endif %}
+    {% endfor %}
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
     </footer>
@@ -578,6 +579,14 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        review_container = document.querySelector('.review_container')
+        if (review_container) {
+            const has_review = review_container.dataset.datahasreview === true;
+            review_container.style.display = has_review ? 'flex' : 'none';
+        }
+    })
+
     document.addEventListener('DOMContentLoaded', function () {
         const addToCartButton = document.querySelector('.add-to-cart');
         const dialog = document.querySelector('dialog');
