@@ -362,7 +362,7 @@
             </a>
 
             <h4 class="welcome-msg">Hello, <strong><big>Guest</big></strong></h4>
-            <a id="log-in" href="{% url 'logged' %}?next={{ request.get_full_path|urlencode }}">log in</a>
+            <a id="log-in" href="{% url 'user_log_in' %}?next={{ request.get_full_path|urlencode }}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
