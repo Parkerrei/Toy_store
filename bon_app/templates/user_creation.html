@@ -181,7 +181,7 @@
             </form>
 
             <p class="login-link">
-                Already have an account? <a href="{% url 'logged' %}?next={{ request.GET.next | default:'' }}">Log
+                Already have an account? <a href="{% url 'user_log_in' %}?next={{ request.GET.next | default:'' }}">Log
                     in</a>
             </p>
         </div>
