@@ -569,8 +569,7 @@ def review_page(request,slug):
         review.product = product
         review.user = request.user
         review.save()
-        return redirect('review_page',product.slug)
+        return redirect('dedicated_product_page',product.slug)
     
     form = ReviewCommentForm()
-    user_review = Review.objects.filter(user=request.user).order_by('-id')
-    return render(request,'review.html',{'form':form,'categories':categories,'product':product,'user_review':user_review})
+    return render(request,'review.html',{'form':form,'categories':categories,'product':product,})
