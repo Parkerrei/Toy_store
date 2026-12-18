@@ -346,7 +346,55 @@
         }
 
         .review_container {
-            border: 1px solid grey;
+            width: 60%;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: cursive;
+            flex-wrap: wrap;
+            border-radius: 4px;
+            gap: 1rem;
+            margin: 20px auto 80px auto;
+            height: fit-content;
+        }
+
+        .review_container h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .user_review_cont {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            overflow: hidden;
+            gap: 0.35rem;
+            padding: 0 1.75rem;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            width: 96%;
+        }
+
+        .review_header {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .review_comment {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .review_header time {
+            font-size: 0.85rem;
+            color: #222427;
+        }
+
+        span {
+            color: rgba(236, 12, 49, 0.973);
         }
     </style>
 </head>
@@ -505,18 +553,23 @@
         </div>
     </main>
 
+    <section class="review_container">
+        <h2><span>cherri family</span> loves it</h2>
+        {% for r in product.review.all %}
+        <article class="user_review_cont">
+            <div class="review_header">
+                <strong>{{ r.user }}</strong>
+                <time datetime="{{ r.created_at | date:'c'}}">
+                    {{ r.created_at |timesince}} ago
+                </time>
+            </div>
+            <p class="review_comment">{{ r.comment }}</p>
+        </article>
+        {% endfor %}
+    </section>
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
     </footer>
-    <div class="review_container">
-
-        <time datetime="{{ product.created_at | date:'c'}}">
-            {{ product.created_at |timesince}} ago
-        </time>
-        <h1>{{ product.user }}</h1>
-        <p>{{ product.comment }}</p>
-
-    </div>
     <dialog></dialog>
 
 </body>
