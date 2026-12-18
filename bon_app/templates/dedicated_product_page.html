@@ -344,6 +344,10 @@
             border-radius: 6px;
 
         }
+
+        .review_container {
+            border: 1px solid grey;
+        }
     </style>
 </head>
 
@@ -504,6 +508,15 @@
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
     </footer>
+    <div class="review_container">
+
+        <time datetime="{{ product.created_at | date:'c'}}">
+            {{ product.created_at |timesince}} ago
+        </time>
+        <h1>{{ product.user }}</h1>
+        <p>{{ product.comment }}</p>
+
+    </div>
     <dialog></dialog>
 
 </body>
