@@ -393,7 +393,7 @@
             color: #222427;
         }
 
-        span {
+        .review-logo {
             color: rgba(236, 12, 49, 0.973);
         }
     </style>
@@ -553,21 +553,22 @@
         </div>
     </main>
 
-    {% for r in product.review.all %}
-    <section class="review_container" data-has-reviews="{% if r.review.all %} true {% else %} false">
-        <h2><span>cherri family</span> loves it</h2>
+    <section class="review_container" data-has-reviews="{% if product.review.all %}true{% else %}false{% endif %}">
+        <h2><span id="review-logo">cherri family</span> loves it</h2>
+        {% for r in product.review.all %}
         <article class="user_review_cont">
             <div class="review_header">
                 <strong>{{ r.user }}</strong>
-                <time datetime="{{ r.created_at | date:'c'}}">
-                    {{ r.created_at |timesince}} ago
+                <time datetime="{{ r.created_at|date:'c' }}">
+                    {{ r.created_at|timesince }} ago
                 </time>
             </div>
             <p class="review_comment">{{ r.comment }}</p>
         </article>
+        {% endfor %}
     </section>
-    {% endif %}
-    {% endfor %}
+
+
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
     </footer>
@@ -580,9 +581,9 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        review_container = document.querySelector('.review_container')
+        const review_container = document.querySelector('.review_container')
         if (review_container) {
-            const has_review = review_container.dataset.datahasreview === true;
+            const has_review = review_container.dataset.hasReviews === 'true';
             review_container.style.display = has_review ? 'flex' : 'none';
         }
     })
