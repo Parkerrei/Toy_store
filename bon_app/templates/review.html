@@ -109,7 +109,7 @@
         }
 
         a:hover {
-            transform: scale(1.08);
+            transform: scale(1.01);
             /* Grows visually without moving neighbors */
         }
 
@@ -236,6 +236,13 @@
             border-radius: 6px;
         }
 
+        article {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+
         h4 {
             margin: 0;
             color: rgba(236, 12, 49, 0.973);
@@ -257,6 +264,14 @@
             border: 1px solid rgb(187, 185, 185);
             outline: none;
             resize: none;
+            width: 100%;
+            height: 140px;
+            /* Fixed height for ~1,000 characters */
+            padding: 12px;
+            font-size: 16px;
+            /* Prevents iOS Safari from auto-zooming on focus */
+            line-height: 1.5;
+            box-sizing: border-box;
         }
 
         button {
@@ -265,9 +280,8 @@
             border: 1px solid rgb(187, 185, 185);
             border-radius: 5px;
             outline: none;
+            cursor: pointer;
         }
-
-      
     </style>
 </head>
 
@@ -396,11 +410,17 @@
         </nav>
     </div>
     <main>
-        <div class="img-parent">
-            <div class="product-image">
-                <img src="{{ product.image.url }}" alt="no product" loading="lazy">
+        <a href="{% url 'dedicated_product_page' product.slug %}">
+            <div class="img-parent">
+                <div class="product-image">
+                    <img src="{{ product.image.url }}" alt="no product" loading="lazy">
+                </div>
+                <article>
+                    <h2>{{ product.name }}</h2>
+                    <p>{{ product.description }} this is a mock description for a test product</p>
+                </article>
             </div>
-        </div>
+        </a>
     </main>
     <form method="POST">
         {% csrf_token %}
@@ -409,7 +429,7 @@
         {{ form.errors }}
         <button type="submit">Submit</button>
     </form>
-   
+
     <footer>
         <p>&copy; 2023 Cheri bon bon. All rights reserved.</p>
     </footer>
