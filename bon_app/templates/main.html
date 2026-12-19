@@ -76,11 +76,9 @@
         /* Store Branding Title */
         nav h1 {
             margin: 0;
-            /* line-height: 1; */
-            /* Removes extra vertical line-box space */
             font-weight: 800;
             letter-spacing: -0.04em;
-            background: linear-gradient(135deg, #FFFFFF 40%, var(--accent) 100%);
+            background: linear-gradient(135deg, #fafafa 40%, rgb(255, 0, 0) 100%);
             -webkit-background-clip: text;
             /* Ensures gradient text works across Safari/Chrome */
             background-clip: text;
@@ -94,8 +92,8 @@
             content: ".com";
             font-size: 0.75rem;
             font-weight: 600;
-            color: var(--accent);
-            -webkit-text-fill-color: var(--accent);
+            color: maroon;
+            -webkit-text-fill-color: maroon;
             /* Fix override for clipped text gradient */
         }
 
@@ -120,7 +118,7 @@
             background-color: #F8F9FA;
             color: #1F2328;
             border: none;
-            border-radius: 6px;
+            border-radius: 2px;
             appearance: none;
             background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231F2328' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
             background-repeat: no-repeat;
@@ -247,15 +245,13 @@
 
         /* Primary "Add to Cart" or Purchase Buttons (Amazon Style) */
         .product-grid button:first-of-type,
-        .product-grid button.cart-btn,
-        .product-grid button.buy {
+        .product-grid button.cart-btn {
             background-color: var(--accent);
             color: #0F1115;
         }
 
         .product-grid button:first-of-type:hover,
-        .product-grid button.cart-btn:hover,
-        .product-grid button.buy:hover {
+        .product-grid button.cart-btn:hover {
             background-color: var(--accent-hover);
         }
 
@@ -477,7 +473,7 @@
 
         .i-heart {
             position: absolute;
-            top:0.2em;
+            top: 0.2em;
             /* Adjusts vertical height above the stem */
             left: 55%;
             transform: translateX(-50%);
@@ -518,13 +514,11 @@
                         <path d="M45 41 A 4 4 0 0 1 48 39" />
                     </g>
                 </svg>
-
-
                 <h1>
                     Cherr<span class="heart-i">&imath;<svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill="#800020"
                                 d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                        </svg></span> Bon Bon
+                        </svg></span> bon bon
                 </h1>
             </div>
             <h4 class="welcome-msg">Hello, <strong><big> Guest </strong></h4></big>
