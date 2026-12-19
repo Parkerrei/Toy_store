@@ -130,6 +130,7 @@
             border-radius: 5px;
             flex-wrap: wrap;
             padding: 15px;
+            height: fit-content;
         }
 
         footer {
@@ -342,22 +343,25 @@
             border: 1px solid rgb(219, 217, 217);
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
             border-radius: 6px;
-
+            margin: auto;
         }
 
         .review_container {
-            width: 60%;
+            width: 100%;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             justify-content: center;
             align-items: center;
-            font-family: cursive;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             flex-wrap: wrap;
             border-radius: 4px;
             gap: 1rem;
             margin: 20px auto 80px auto;
             height: fit-content;
+            max-height: 350px;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .review_container h2 {
@@ -393,8 +397,13 @@
             color: #222427;
         }
 
-        .review-logo {
+        #review-logo {
             color: rgba(236, 12, 49, 0.973);
+            text-transform: capitalize;
+        }
+
+        strong {
+            text-transform: capitalize;
         }
     </style>
 </head>
@@ -551,22 +560,22 @@
                 </button>
             </div>
         </div>
-    </main>
 
-    <section class="review_container" data-has-reviews="{% if product.review.all %}true{% else %}false{% endif %}">
-        <h2><span id="review-logo">cherri family</span> loves it</h2>
-        {% for r in product.review.all %}
-        <article class="user_review_cont">
-            <div class="review_header">
-                <strong>{{ r.user }}</strong>
-                <time datetime="{{ r.created_at|date:'c' }}">
-                    {{ r.created_at|timesince }} ago
-                </time>
-            </div>
-            <p class="review_comment">{{ r.comment }}</p>
-        </article>
-        {% endfor %}
-    </section>
+        <section class="review_container" data-has-reviews="{% if product.review.all %}true{% else %}false{% endif %}">
+            <h2><span id="review-logo">cherry bon bon family</span> loves it</h2>
+            {% for r in product.review.all %}
+            <article class="user_review_cont">
+                <div class="review_header">
+                    <strong>{{ r.user }}!</strong>
+                    <time datetime="{{ r.created_at|date:'c' }}">
+                        {{ r.created_at|timesince }} ago
+                    </time>
+                </div>
+                <p class="review_comment">{{ r.comment }}</p>
+            </article>
+            {% endfor %}
+        </section>
+    </main>
 
 
     <footer>
