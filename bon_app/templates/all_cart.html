@@ -317,14 +317,8 @@
 <body>
     <header>
         <nav>
-            <a href="javascript:history.back()" class="back-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 12H5"></path>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-            </a>
-            <a href="{% url 'main_page' %}">Cherri bonbon</a>
+
+            <a href="{% url 'main_page' %}">Cheri bon bon</a>
             <select onchange="if (this.value) location.href = this.value;">
                 <option value="" disabled selected>Explore Categories</option>
                 {% for category in categories %}
@@ -337,7 +331,7 @@
     </header>
 
     <div class="cart-container">
-        <h1 class="brand-title">Cherri bonbon</h1>
+        <h1 class="brand-title">Cheri bon bon</h1>
         <div class="page-title">Your Shopping Cart</div>
         <div class="user-status">Logged in as: <b>{{ request.user.username }}</b></div>
 
