@@ -149,14 +149,6 @@
             border: 1px solid rgb(243, 235, 235);
         }
 
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            color: white;
-        }
-
         /* this is image wrapper */
         .product-image {
             object-fit: cover;
@@ -248,7 +240,6 @@
         }
 
         h4 {
-            margin: 0;
             color: rgba(252, 252, 252, 0.973);
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
         }
@@ -307,10 +298,10 @@
             position: relative;
             display: inline-block;
             /* Re-applies your h1 text gradient so the stem matches the rest of the letters */
-            /* background: inherit;
+            background: inherit;
             -webkit-background-clip: text;
             background-clip: text;
-            -webkit-text-fill-color: transparent; */
+            /* -webkit-text-fill-color: transparent; */
         }
 
         .i-heart {
@@ -423,13 +414,6 @@
         <nav>
             <!-- <a href="{% url 'review_page' product.slug %}">Review</a> -->
             {% if not user.is_authenticated %}
-            <a href="javascript:history.back()" class="back-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 12H5"></path>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-            </a>
 
             <a class="main_page" href="{% url 'main_page' %}">
                 <div class="icon-svg">
@@ -476,7 +460,6 @@
             </select>
             <a id="log-in" href="{% url 'user_log_in' %}?next={{ request.get_full_path|urlencode }}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
-            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}">Sign Out</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
 
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -489,13 +472,7 @@
                 </svg>
             </a>
             {% else %}
-            <a href="javascript:history.back()" class="back-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 12H5"></path>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-            </a>
+
             <a class="main_page" href="{% url 'main_page' %}">
                 <div class="icon-svg">
                     <svg xmlns="http://w3.org" viewBox="0 0 72 68" width="36" height="34" fill="none" stroke="#800020"
@@ -612,6 +589,7 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
+
     document.addEventListener('DOMContentLoaded', () => {
         const review_container = document.querySelector('.review_container')
         if (review_container) {
