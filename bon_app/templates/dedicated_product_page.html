@@ -44,6 +44,7 @@
 
         #nav-container {
             padding: 0;
+            background-color: rgb(248, 103, 127);
             width: 100%;
         }
 
@@ -93,20 +94,25 @@
         }
 
         h1 {
-            color: rgba(245, 5, 45, 0.836);
-            font-size: xx-large;
+            margin: 0;
+        }
+
+        h1::after {
+            content: ".com";
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: maroon;
+            -webkit-text-fill-color: maroon;
         }
 
         a {
             display: inline-block;
             /* Required for transform to work on <a> tags */
             transition: transform 0.2s ease;
-            border: 1px solid transparent;
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             text-decoration: none;
-            color: rgb(253, 6, 47);
+            color: white;
             margin-top: 6px;
-            text-decoration: none;
         }
 
         a:hover {
@@ -115,7 +121,7 @@
         }
 
         #cart {
-            color: rgb(87, 86, 82);
+            color: white;
         }
 
         main {
@@ -148,7 +154,7 @@
             align-items: center;
             gap: 6px;
             text-decoration: none;
-            color: black;
+            color: white;
         }
 
         /* this is image wrapper */
@@ -243,7 +249,7 @@
 
         h4 {
             margin: 0;
-            color: rgba(236, 12, 49, 0.973);
+            color: rgba(252, 252, 252, 0.973);
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
         }
 
@@ -292,28 +298,33 @@
 
         }
 
-        .brand-logo {
-            display: inline-flex;
-            flex-direction: column;
-            /* Stacks .brand-top and .brand-bottom vertically */
-            align-items: center;
-            /* Centers "bon bon" underneath (use flex-start to left-align) */
-            line-height: 0.9;
-            /* Keeps the two lines close together */
-            margin: 0;
+        .icon-svg {
+            display: flex;
+
         }
 
-        .brand-top {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            /* Space between "Cherri" and the ribbon */
+        .heart-i {
+            position: relative;
+            display: inline-block;
+            /* Re-applies your h1 text gradient so the stem matches the rest of the letters */
+            /* background: inherit;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent; */
         }
 
-        .brand-bottom {
-            color: rgba(245, 5, 45, 0.836);
-            /* Your red/pink color for "bon bon" */
+        .i-heart {
+            position: absolute;
+            top: 0.1em;
+            /* Adjusts vertical height above the stem */
+            left: 55%;
+            transform: translateX(-50%);
+            width: 0.34em;
+            /* Scales automatically with your h1 font-size */
+            height: 0.34em;
+            pointer-events: none;
         }
+
 
         dialog {
             /* Let height grow with the text, while keeping a clean width range */
@@ -410,43 +421,50 @@
 
     <div id="nav-container">
         <nav>
-            <a href="{% url 'review_page' product.slug %}">Review</a>
+            <!-- <a href="{% url 'review_page' product.slug %}">Review</a> -->
             {% if not user.is_authenticated %}
             <a href="javascript:history.back()" class="back-btn">
-                <svg style="color: rgba(236, 12, 49, 0.973);" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 12H5"></path>
                     <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
             </a>
-            <div class="ribbon-icon">
-                <div class="inner-ribbon-parent">
-                    <a href="{% url 'main_page' %}">
-                        <h1 class="brand-logo">
-                            <span>
-                                Cherri
-                                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
-                                    style="transform: rotate(20deg);">
-                                    <!-- Ribbon Tails -->
-                                    <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
-                                    <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
-                                    <!-- Left & Right Bow Loops -->
-                                    <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
-                                    <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
-                                    <!-- Inner Loop Highlights -->
-                                    <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
-                                    <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
-                                    <!-- Center Knot -->
-                                    <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
-                                </svg>
-                            </span>
-                            <span class="brand-bottom">
-                                bon bon
-                            </span>
-                        </h1>
-                    </a>
+
+            <a class="main_page" href="{% url 'main_page' %}">
+                <div class="icon-svg">
+                    <svg xmlns="http://w3.org" viewBox="0 0 72 68" width="36" height="34" fill="none" stroke="#800020"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g transform="rotate(-22 36 34)">
+                            <!-- Ribbon Bow at Top -->
+                            <path d="M36 16 C28 8, 18 11, 22 18 C25 22, 32 19, 36 16 Z" />
+                            <path d="M36 16 C44 8, 54 11, 50 18 C47 22, 40 19, 36 16 Z" />
+                            <circle cx="36" cy="16" r="2.5" fill="#800020" />
+                            <!-- Ribbon Tails -->
+                            <path d="M33 18 L28 26" />
+                            <path d="M39 18 L44 26" />
+
+                            <!-- Cherry Stems -->
+                            <path d="M35 18 Q 26 27, 24 37" />
+                            <path d="M37 18 Q 46 27, 48 37" />
+
+                            <!-- Twin Cherries -->
+                            <circle cx="23" cy="44" r="8.5" />
+                            <circle cx="49" cy="44" r="8.5" />
+
+                            <!-- Cute Shine Highlights -->
+                            <path d="M19 41 A 4 4 0 0 1 22 39" />
+                            <path d="M45 41 A 4 4 0 0 1 48 39" />
+                        </g>
+                    </svg>
+                    <h1>
+                        Cherr<span class="heart-i">&imath;<svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#800020"
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg></span> bon bon</h1>
                 </div>
-            </div>
+
+            </a>
 
             <h4 class="welcome-msg">Hello, <strong><big>Guest</big></strong></h4>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
@@ -458,13 +476,12 @@
             </select>
             <a id="log-in" href="{% url 'user_log_in' %}?next={{ request.get_full_path|urlencode }}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
-            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}"
-                style="color: #ff3939f3;text-decoration: none;">Sign Out</a>
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path|urlencode }}">Sign Out</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
 
-                <svg style="color: rgba(236, 12, 49, 0.973);" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-shopping-cart">
                     <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
                     <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
                     <circle cx="18" cy="20" r="2" />
@@ -473,41 +490,45 @@
             </a>
             {% else %}
             <a href="javascript:history.back()" class="back-btn">
-                <svg style="color: rgba(236, 12, 49, 0.973);" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 12H5"></path>
                     <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
             </a>
-            <div class="ribbon-icon">
-                <div class="inner-ribbon-parent">
+            <a class="main_page" href="{% url 'main_page' %}">
+                <div class="icon-svg">
+                    <svg xmlns="http://w3.org" viewBox="0 0 72 68" width="36" height="34" fill="none" stroke="#800020"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g transform="rotate(-22 36 34)">
+                            <!-- Ribbon Bow at Top -->
+                            <path d="M36 16 C28 8, 18 11, 22 18 C25 22, 32 19, 36 16 Z" />
+                            <path d="M36 16 C44 8, 54 11, 50 18 C47 22, 40 19, 36 16 Z" />
+                            <circle cx="36" cy="16" r="2.5" fill="#800020" />
+                            <!-- Ribbon Tails -->
+                            <path d="M33 18 L28 26" />
+                            <path d="M39 18 L44 26" />
 
-                    <a href="{% url 'main_page' %}">
-                        <h1 class="brand-logo">
-                            <span class="brand-top">
-                                Cherri
+                            <!-- Cherry Stems -->
+                            <path d="M35 18 Q 26 27, 24 37" />
+                            <path d="M37 18 Q 46 27, 48 37" />
 
-                                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
-                                    style="transform: rotate(20deg);">
-                                    <!-- Ribbon Tails -->
-                                    <path d="M28 34L16 52L23 49L26 55L32 36Z" fill="#F472B6" />
-                                    <path d="M36 34L48 52L41 49L38 55L32 36Z" fill="#F472B6" />
-                                    <!-- Left & Right Bow Loops -->
-                                    <path d="M30 30C20 16 6 18 8 30C10 40 22 38 30 33Z" fill="#FF85C0" />
-                                    <path d="M34 30C44 16 58 18 56 30C54 40 42 38 34 33Z" fill="#FF85C0" />
-                                    <!-- Inner Loop Highlights -->
-                                    <path d="M27 30C21 22 13 23 14 30C15 35 22 34 27 32Z" fill="#FFC2E2" />
-                                    <path d="M37 30C43 22 51 23 50 30C49 35 42 34 37 32Z" fill="#FFC2E2" />
-                                    <!-- Center Knot -->
-                                    <rect x="27" y="25" width="10" height="12" rx="4" fill="#DB2777" />
-                                </svg>
-                            </span>
-                            <span class="brand-bottom">bon bon</span>
-                        </h1>
-                    </a>
+                            <!-- Twin Cherries -->
+                            <circle cx="23" cy="44" r="8.5" />
+                            <circle cx="49" cy="44" r="8.5" />
+
+                            <!-- Cute Shine Highlights -->
+                            <path d="M19 41 A 4 4 0 0 1 22 39" />
+                            <path d="M45 41 A 4 4 0 0 1 48 39" />
+                        </g>
+                    </svg>
+                    <h1>
+                        Cherr<span class="heart-i">&imath;<svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#800020"
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg></span> bon bon</h1>
                 </div>
-            </div>
-
+            </a>
             <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></strong></h4>
 
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
@@ -518,9 +539,9 @@
                 {% endfor %}
             </select>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
-                <svg style="color: rgba(236, 12, 49, 0.973);" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-shopping-cart">
                     <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
                     <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
                     <circle cx="18" cy="20" r="2" />
@@ -545,7 +566,11 @@
 
         <div class="btn-container">
             <div class="product-info">
-                <h1>Cherri bon bon</h1>
+                <h1>
+                    Cherr<span class="heart-i">&imath;<svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#800020"
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg></span> bon bon</h1>
                 <h3>₹{{ product.price }}</h3>
                 <h2>{{ product.name }}</h2>
                 <h4>{{ product.description }}this is a sample description for the product.</h4>
