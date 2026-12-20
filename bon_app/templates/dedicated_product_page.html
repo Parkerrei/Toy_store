@@ -49,10 +49,10 @@
         }
 
         nav {
+            padding: 12px 8px;
             margin: 0 auto;
             max-width: 1200px;
             width: 100%;
-            padding: 14px 24px;
             overflow: hidden;
             flex-wrap: wrap;
             gap: 26px;
@@ -240,8 +240,11 @@
         }
 
         h4 {
+            margin: 0;
+            line-height: 1;
             color: rgba(252, 252, 252, 0.973);
             font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            padding-top: 8px;
         }
 
         /* price */
@@ -450,7 +453,7 @@
 
             </a>
 
-            <h4 class="welcome-msg">Hello, <strong><big>Guest</big></strong></h4>
+            <h4 class="welcome-msg">Hello, <strong>Guest</strong></h4>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
@@ -506,7 +509,7 @@
                             </svg></span> bon bon</h1>
                 </div>
             </a>
-            <h4 class="welcome-msg">Hello, <strong><big>{{ user.username }}</big></strong></h4>
+            <h4 class="welcome-msg">Hello, <strong>{{ user.username }}</strong></h4>
 
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
