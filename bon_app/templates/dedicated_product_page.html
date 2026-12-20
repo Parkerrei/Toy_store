@@ -452,8 +452,6 @@
                 </div>
 
             </a>
-
-            <h4 class="welcome-msg">Hello, <strong>Guest</strong></h4>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
@@ -461,6 +459,7 @@
                 {% endif %}
                 {% endfor %}
             </select>
+            <h4 class="welcome-msg">Hello, <strong>Guest</strong></h4>
             <a id="log-in" href="{% url 'user_log_in' %}?next={{ request.get_full_path|urlencode }}">log in</a>
             <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
@@ -509,7 +508,6 @@
                             </svg></span> bon bon</h1>
                 </div>
             </a>
-            <h4 class="welcome-msg">Hello, <strong>{{ user.username }}</strong></h4>
 
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
@@ -518,6 +516,8 @@
                 {% endif %}
                 {% endfor %}
             </select>
+            <h4 class="welcome-msg">Hello, <strong>Guest</strong></h4>
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}">Sign Out</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -528,9 +528,7 @@
                     <circle cx="8" cy="20" r="2" />
                 </svg>
             </a>
-            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}">Sign Out</a>
             {% endif %}
-
         </nav>
     </div>
 
