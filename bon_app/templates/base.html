@@ -7,6 +7,8 @@
     <title>{{ category.name }} | Shop</title>
     <style>
         :root {
+            --pink: #f5d7e0d8;
+            --pink-light: #ffacc6ee;
             --primary: #4ade80;
             /* Vibrant, fresh green */
             --primary-hover: #22c55e;
@@ -15,7 +17,7 @@
             /* Sleek dark slate */
             --text-main: #1f2937;
             --text-muted: #4e535ee5;
-            --radius-lg: 16px;
+            --radius-lg: 5px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -29,13 +31,13 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            color: var(--text-main);
-            background-color: #f9fafb;
+            /* color: var(--text-main); */
+            background-color: var(--pink);
         }
 
         /* 🧭 MODERN NAVIGATION BAR */
         nav {
-            text-transform: capitalize;
+
             font-size: large;
             font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
             font-style: oblique;
@@ -43,9 +45,8 @@
             justify-content: space-between;
             align-items: center;
             padding: 1.25rem 5%;
-            background: var(--dark-bg);
+            background-color: rgb(248, 103, 127);
             color: white;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             flex-wrap: wrap;
             gap: 12px;
         }
@@ -115,6 +116,8 @@
 
         /* 🏷️ INDIVIDUAL PRODUCT CARD */
         .itm-container {
+            box-shadow: 0 0 15px rgba(163, 17, 17, 0.932);
+
             display: flex;
             flex-direction: column;
             background: white;
@@ -123,7 +126,7 @@
             overflow: hidden;
             padding: 16px;
             /* Internal breathing room */
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            /* box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02); */
             transition: var(--transition);
         }
 
@@ -166,6 +169,7 @@
         }
 
         .itm-container:hover img {
+            border-radius: var(--radius-lg);
             transform: scale(1.03);
         }
 
@@ -238,6 +242,43 @@
             /* This blurs the background content */
             transition: all 0.3s ease;
             /* Smooth transition */
+        }
+
+        footer {
+            background-color: var(--pink-light);
+            padding: 20px 0;
+            color: black;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+            border: 1px solid rgb(243, 235, 235);
+        }
+
+        .icon-svg {
+            display: flex;
+
+        }
+
+        .heart-i {
+            position: relative;
+            display: inline-block;
+            /* Re-applies your h1 text gradient so the stem matches the rest of the letters */
+            background: inherit;
+            -webkit-background-clip: text;
+            background-clip: text;
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .i-heart {
+            position: absolute;
+            top: 0.1em;
+            /* Adjusts vertical height above the stem */
+            left: 55%;
+            transform: translateX(-50%);
+            width: 0.34em;
+            /* Scales automatically with your h1 font-size */
+            height: 0.34em;
+            pointer-events: none;
         }
     </style>
 
