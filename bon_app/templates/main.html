@@ -633,6 +633,7 @@
             const currentScrollY = window.scrollY;
 
             // 1. User scrolls DOWN -> Hide Navbar
+            if (currentScrollY < 0) return;
             if (currentScrollY > lastScrollY && currentScrollY > 100) {
                 navbar.classList.add("nav-hidden");
             }
@@ -642,7 +643,7 @@
             }
 
             lastScrollY = currentScrollY;
-        });
+        }, { passive: true });
     });
 
     let cart_request_que = Promise.resolve() // que the request to preventing overlapping request
