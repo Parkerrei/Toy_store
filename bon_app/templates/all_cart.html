@@ -41,7 +41,7 @@
             transition: transform 0.5s ease-in;
         }
 
-        h4::after {
+        .chery::after {
             content: '.com';
             top: 0;
             font-size: 0.75rem;
@@ -50,7 +50,7 @@
             -webkit-text-fill-color: maroon;
         }
 
-        h4 {
+        .chery {
             background: linear-gradient(135deg, #fafafa 40%, rgb(165, 5, 5) 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -80,7 +80,13 @@
         }
 
         nav select {
-            padding: 12px 8px;
+            flex: 1;
+            /* Grows to fill available space naturally */
+            max-width: 400px;
+            /* Stops it from getting too wide on desktop */
+            min-width: 140px;
+            /* Prevents it from squishing too small on mobile */
+            padding: 0.5rem 0.75rem;
             border-radius: 50px;
             border: 1px solid var(--border);
             background-color: #fff;
@@ -99,6 +105,10 @@
             max-width: 1200px;
             margin: 3rem auto;
             padding: 0 2rem;
+        }
+
+        .welcome-msg {
+            color: white;
         }
 
         .brand-title {
@@ -372,6 +382,7 @@
 <body>
     <header class="nav_parent">
         <nav>
+            {% if request.user.is_authenticated %}
             <a href="{% url 'main_page' %}">
                 <div class="icon-svg">
                     <svg xmlns="http://w3.org" viewBox="0 0 72 68" width="36" height="34" fill="none" stroke="#800020"
@@ -398,7 +409,7 @@
                             <path d="M45 41 A 4 4 0 0 1 48 39" />
                         </g>
                     </svg>
-                    <h4>
+                    <h4 class="chery">
                         Cher<span class="heart-i">&imath;<svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill="#800020"
                                     d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -413,6 +424,54 @@
                 {% endif %}
                 {% endfor %}
             </select>
+            <h4 class="welcome-msg">Hello, <strong>{{ user.username }}</strong></h4>
+            <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}">Sign Out</a>
+            {% else %}
+            <a href="{% url 'main_page' %}">
+                <div class="icon-svg">
+                    <svg xmlns="http://w3.org" viewBox="0 0 72 68" width="36" height="34" fill="none" stroke="#800020"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g transform="rotate(-22 36 34)">
+                            <!-- Ribbon Bow at Top -->
+                            <path d="M36 16 C28 8, 18 11, 22 18 C25 22, 32 19, 36 16 Z" />
+                            <path d="M36 16 C44 8, 54 11, 50 18 C47 22, 40 19, 36 16 Z" />
+                            <circle cx="36" cy="16" r="2.5" fill="#800020" />
+                            <!-- Ribbon Tails -->
+                            <path d="M33 18 L28 26" />
+                            <path d="M39 18 L44 26" />
+
+                            <!-- Cherry Stems -->
+                            <path d="M35 18 Q 26 27, 24 37" />
+                            <path d="M37 18 Q 46 27, 48 37" />
+
+                            <!-- Twin Cherries -->
+                            <circle cx="23" cy="44" r="8.5" />
+                            <circle cx="49" cy="44" r="8.5" />
+
+                            <!-- Cute Shine Highlights -->
+                            <path d="M19 41 A 4 4 0 0 1 22 39" />
+                            <path d="M45 41 A 4 4 0 0 1 48 39" />
+                        </g>
+                    </svg>
+                    <h4 class="chery">
+                        Cher<span class="heart-i">&imath;<svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#800020"
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg></span> bon bon</h4>
+                </div>
+            </a>
+            <select onchange="if (this.value) location.href = this.value;">
+                <option value="" disabled selected>Explore Categories</option>
+                {% for category in categories %}
+                {% if category.slug %}
+                <option value="{% url 'category_products_view' category.slug %}">{{ category.name }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            <h4 class="welcome-msg">Hello, <strong>Guest</strong></h4>
+            <a id="log-in" href="{% url 'user_log_in' %}?next={{ request.get_full_path|urlencode }}">log in</a>
+            <a id="sign-up" href="{% url 'signup_user' %}?next={{ request.get_full_path|urlencode }}">sign up</a>
+            {% endif %}
         </nav>
     </header>
 
