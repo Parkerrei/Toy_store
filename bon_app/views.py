@@ -383,7 +383,7 @@ def show_user_cart_items(request):
                 }       
         return render(request,'all_cart.html',context)
     else:        
-        user_items  = CartItem.objects.filter(user_cart=request.user).select_related('product','product__category')
+        user_items  = CartItem.objects.filter(user_cart=request.user).select_related('product')
         total_price = sum(item.product.price * item.quantity for item in user_items)
         context = {
                 'cart_items':user_items,
