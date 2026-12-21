@@ -490,7 +490,9 @@
             <div class="cart-list" id="cart">
                 {% for detail in cart_items %}
                 <div class="cart-item-card" id="id-{{ detail.id }}">
-                    <img class="product-img" src="{{ detail.product.image.url }}" alt="{{ detail.product.name }}">
+                    <a href="{% url 'dedicated_product_page' detail.product.slug %}">
+                        <img class="product-img" src="{{ detail.product.image.url }}" alt="{{ detail.product.name }}">
+                    </a>
 
                     <div class="product-details">
                         <h3 class="product-name">{{ detail.product.name }}</h3>
