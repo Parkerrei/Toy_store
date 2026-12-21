@@ -3,7 +3,8 @@
     <a href="{% url 'dedicated_product_page' product.slug %}">
         <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
         <div class="product-info">
-            <p class="price">₹{{ product.price }}</p>
+            <p style="color: black;padding: 4px;font-weight: 800;font-size: large;" class="price">₹{{ product.price }}
+            </p>
 
             {% if product.stock <= 1 %} <h5>hurry! only 1 stock left</h5>
                 {% endif %}
