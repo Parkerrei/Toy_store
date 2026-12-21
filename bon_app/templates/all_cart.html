@@ -29,10 +29,13 @@
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
-            position: sticky;
+            position: fixed;
+            left: 0;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            width: 100%;
             padding: 1rem 2rem;
+            transition: transform 0.5s ease-in;
         }
 
         nav {
@@ -311,13 +314,16 @@
             position: fixed;
             bottom: 0;
         }
+
+        header.hidden_nav {
+            transform: translateY(-100%);
+        }
     </style>
 </head>
 
 <body>
-    <header>
+    <header class="nav_parent">
         <nav>
-
             <a href="{% url 'main_page' %}">Cheri bon bon</a>
             <select onchange="if (this.value) location.href = this.value;">
                 <option value="" disabled selected>Explore Categories</option>
@@ -392,6 +398,27 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
+    // smart nav toggling 
+    document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector('.nav_parent');
+        if (!nav) return;
+
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            if (currentScrollY < 0) return; // Ignores mobile top-bounce
+
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                nav.classList.add('hidden_nav');
+            } else if (currentScrollY < lastScrollY) {
+                nav.classList.remove('hidden_nav');
+            }
+
+            lastScrollY = currentScrollY;
+        }, { passive: true });
+    });
+
     // increment handling
     document.addEventListener('DOMContentLoaded', () => {
         const token = document.getElementById('token').value
