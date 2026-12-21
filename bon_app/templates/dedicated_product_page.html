@@ -521,7 +521,7 @@
                 {% endif %}
                 {% endfor %}
             </select>
-            <h4 class="welcome-msg">Hello, <strong>Guest</strong></h4>
+            <h4 class="welcome-msg">Hello, <strong>{{ user.username }}</strong></h4>
             <a id="logout" href="{% url 'user_log_out' %}?next={{ request.get_full_path }}">Sign Out</a>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
