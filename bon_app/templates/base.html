@@ -44,7 +44,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.25rem 5%;
+            padding: 12px 8px;
             background-color: rgb(248, 103, 127);
             color: white;
             flex-wrap: wrap;
@@ -280,6 +280,20 @@
             height: 0.34em;
             pointer-events: none;
         }
+
+        .hidden_navbar {
+            transform: translateY(-100%);
+        }
+
+        .parent_class {
+            position: sticky;
+            /* Required so it stays at the top of the screen while scrolling */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
     </style>
 
 </head>
@@ -295,6 +309,20 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const nav = document.querySelector('.parent_class')
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            let currentScrollY = window.scrollY
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                nav.classList.add('hidden_navbar')
+
+            } else if (currentScrollY < lastScrollY) {
+                nav.classList.remove('hidden_navbar')
+            }
+            lastScrollY = currentScrollY
+        })
+    })
     // fetch to add items to cart 
     document.addEventListener('DOMContentLoaded', () => {
         const cart_btns = document.querySelectorAll('.cart-btn');
