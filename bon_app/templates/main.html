@@ -103,7 +103,7 @@
             font-size: 0.8rem;
             color: var(--text-primary);
             grid-column: 1;
-            margin-top: -8px;
+            margin: 0;
             font-weight: 400;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -112,7 +112,7 @@
         nav select {
             grid-column: 1 / span 2;
             /* Spans full horizontal width on phone screen sizes */
-            width: 100%;
+            width: auto;
             height: 42px;
             padding: 0 36px 0 14px;
             font-size: 0.9rem;
@@ -128,6 +128,7 @@
             background-size: 14px;
             cursor: pointer;
             outline: none;
+
         }
 
         nav select:focus {
@@ -154,11 +155,13 @@
 
         /* Layout balancing for specific text options */
         nav a#log-in {
-            display: none;
+            display: inline-flex;
+            width: fit-content;
         }
 
         nav a#sign-up {
-            display: none;
+            width: fit-content;
+            display: inline-flex;
         }
 
         /* Hidden on mobile displays to maximize space */
@@ -522,7 +525,6 @@
                         </svg></span> bon bon
                 </h1>
             </div>
-            <h4 class="welcome-msg">Hello, <strong><big> Guest </strong></h4></big>
             <select name="" id="" onchange="if (this.value) location.href = this.value;">
                 {% for category in categories %}
                 {% if category.slug %}
@@ -530,8 +532,11 @@
                 {% endif %}
                 {% endfor %}
             </select>
-            <a id="log-in" href="{% url 'user_log_in' %}">log in</a>
-            <a id="sign-up" href="{% url 'signup_user' %}">sign up</a>
+            <div style="display: flex;justify-content: flex-start;flex-direction: row;align-items: center;gap: 3px;">
+                <h4 class="welcome-msg">Hello, <strong> Guest </strong></h4>
+                <a id="log-in" href="{% url 'user_log_in' %}">log in</a>
+                <a id="sign-up" href="{% url 'signup_user' %}">sign up</a>
+            </div>
             <a id="cart" href="{% url 'show_user_cart_items' %}" aria-label="View Shopping Cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
