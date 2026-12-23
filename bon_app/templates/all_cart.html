@@ -381,6 +381,27 @@
             height: 0.34em;
             pointer-events: none;
         }
+
+
+        .show-when-cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .show-when-cart-empty.open {
+            display: block;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
     </style>
 </head>
 
@@ -507,8 +528,7 @@
                     </div>
                 </div>
                 {% empty %}
-                <div class="show-when-cart-empty"
-                    style="text-align: center; padding: 4rem 2rem; color: var(--text-muted); background: white; border-radius: 16px; border: 1px solid var(--border);">
+                <div class="show-when-cart-empty">
                     <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem;">Your cart is completely
                         empty.</p>
                     <p style="font-size: 0.95rem;">Add items to your cart to see them here.</p>
@@ -544,6 +564,7 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
+
     // smart nav toggling 
     document.addEventListener('DOMContentLoaded', () => {
         const nav = document.querySelector('.nav_parent');
@@ -643,6 +664,7 @@
         const tokenElement = document.getElementById('token');
         const token = tokenElement ? tokenElement.value : '';
         const show_dialog = document.querySelector('dialog');
+        const show_when_cart_empty = document.querySelector('.show-when-cart-empty')
 
         decrementButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -725,6 +747,7 @@
                                 // Completely remove item card from the DOM
                                 if (container_remove) {
                                     container_remove.remove();
+                                    show_when_cart_empty.classList.add('open')
                                 }
                             }
                         } else {
