@@ -9,125 +9,512 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        .login-illustration {
-            width: 120px;
-            margin-bottom: 1rem;
+        /* =========================================
+   1. KAWAII TOKENS & BASE RESET (Mobile First)
+   ========================================= */
+        :root {
+            --bg-sky: #fff2f7;
+            --bg-gradient: linear-gradient(160deg, #ffe3ee 0%, #fff5f9 50%, #ffe9f2 100%);
+            --card-bg: #ffffff;
+            --cherry-pink: #ff477e;
+            --cherry-deep: #e02860;
+            --strawberry-cream: #fff0f5;
+            --pastel-lavender: #f3e8ff;
+            --pastel-mint: #e6fcf5;
+            --border-dashed: #ffb3c6;
+            --border-solid: #ffc2d1;
+            --text-chocolate: #592e3b;
+            --text-berry: #8c5265;
+            --shadow-plush:
+                0 14px 0 rgba(255, 179, 198, 0.35),
+                0 22px 38px rgba(255, 71, 126, 0.16);
+            --font-kawaii: 'Fredoka', 'Quicksand', 'Nunito', 'Comic Sans MS', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #f9d423, #ff4e50);
+            font-family: var(--font-kawaii);
+            background-color: var(--bg-sky);
+            /* Playful pastel confetti & polka-dot backdrop */
+            background-image:
+                radial-gradient(#ff9ebb 2px, transparent 2px),
+                radial-gradient(#ffd166 2px, transparent 2px),
+                radial-gradient(#cdb4db 2px, transparent 2px),
+                var(--bg-gradient);
+            background-size: 48px 48px, 64px 64px, 56px 56px, 100% 100%;
+            background-position: 0 0, 24px 28px, 12px 42px, 0 0;
+            color: var(--text-chocolate);
+            min-height: 100dvh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            justify-content: center;
+            padding: 2.2rem 1.15rem 1.5rem;
+            -webkit-font-smoothing: antialiased;
         }
 
+        /* =========================================
+   2. MOBILE LAYOUT (Default: < 600px)
+   ========================================= */
         .register-container {
+            position: relative;
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
         }
 
+        /* Cute plushie bear/bunny ears peeking over the top of the card! */
+        .register-container::before,
+        .register-container::after {
+            content: "";
+            position: absolute;
+            top: -22px;
+            width: 54px;
+            height: 54px;
+            background-color: #ffffff;
+            border: 4px solid var(--border-solid);
+            border-radius: 50%;
+            z-index: 0;
+            box-shadow: inset 0 0 0 8px #ffc2d1;
+            /* Pink inner ear */
+        }
+
+        .register-container::before {
+            left: 34px;
+            transform: rotate(-12deg);
+        }
+
+        .register-container::after {
+            right: 34px;
+            transform: rotate(12deg);
+        }
+
+        /* Sticker-style plushie card */
         .form-card {
             position: relative;
-            /* important so .error is positioned relative to card */
-            background: #fff;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            background: var(--card-bg);
+            border: 4px solid var(--border-solid);
+            outline: 4px solid #ffffff;
+            /* White die-cut sticker border */
+            border-radius: 34px;
+            padding: 2.1rem 1.45rem 1.95rem;
+            box-shadow: var(--shadow-plush);
             text-align: center;
         }
 
-        .form-card h2 {
-            margin-bottom: 0.5rem;
-            color: #333;
+        /* Decorative kawaii sparkle stars in card corners */
+        .form-card::before {
+            content: "✦";
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 1.25rem;
+            color: #ffb703;
+            animation: twinkle 2.4s infinite ease-in-out;
         }
 
+        .form-card::after {
+            content: "✦";
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            font-size: 1rem;
+            color: #ff7096;
+            animation: twinkle 2.4s infinite ease-in-out 1.2s;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.85;
+            }
+
+            50% {
+                transform: scale(1.3) rotate(18deg);
+                opacity: 1;
+            }
+        }
+
+        .form-card h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--cherry-pink);
+            text-shadow: 0 2px 0 #ffe0e9;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* Cute cherry badge pill in front of brand name */
         .subtitle {
-            font-size: 0.9rem;
-            color: #777;
-            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--strawberry-cream);
+            border: 2px dashed var(--border-dashed);
+            color: var(--text-chocolate);
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.6rem;
+        }
+
+        /* Kawaii SVG Cherry icon before brand text */
+        .subtitle::before {
+            content: "";
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cpath d='M35 10 C25 20 20 33 19 42 M35 10 C42 21 45 31 46 40' fill='none' stroke='%2340c057' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M35 10 C44 3 54 6 57 13 C48 18 39 15 35 10 Z' fill='%2351cf66'/%3E%3Ccircle cx='18' cy='46' r='12' fill='%23ff477e'/%3E%3Ccircle cx='46' cy='44' r='12' fill='%23ff477e'/%3E%3Cellipse cx='14' cy='41' rx='3.5' ry='2' transform='rotate(-25 14 41)' fill='%23ffffff' opacity='0.9'/%3E%3Cellipse cx='42' cy='39' rx='3.5' ry='2' transform='rotate(-25 42 39)' fill='%23ffffff' opacity='0.9'/%3E%3Ccircle cx='18' cy='48' r='1.2' fill='%23592e3b'/%3E%3Ccircle cx='22' cy='48' r='1.2' fill='%23592e3b'/%3E%3Ccircle cx='44' cy='46' r='1.2' fill='%23592e3b'/%3E%3Ccircle cx='48' cy='46' r='1.2' fill='%23592e3b'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        /* Friendly Error Box */
+        .error {
+            background-color: #fff0f3;
+            border: 2px dashed #ff758f;
+            color: #c9184a;
+            border-radius: 18px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .error ul {
+            list-style: none;
+        }
+
+        /* Form Layout */
+        .register-form {
+            text-align: left;
         }
 
         .form-group {
-            margin-bottom: 1rem;
-            text-align: left;
+            margin-bottom: 1.15rem;
         }
 
         .form-group label {
             display: block;
-            font-weight: 600;
-            margin-bottom: 0.3rem;
-            color: #444;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-chocolate);
+            margin-bottom: 0.4rem;
+            padding-left: 0.35rem;
         }
 
-        .form-group input {
+        /* Pill-soft rounded inputs */
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="email"] {
             width: 100%;
-            padding: 0.7rem;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            transition: border-color 0.3s;
+            padding: 0.85rem 1.1rem;
+            font-size: 1rem;
+            /* Prevents iOS auto-zoom */
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--text-chocolate);
+            background-color: #fff8fa;
+            border: 2.5px solid var(--border-solid);
+            border-radius: 20px;
+            outline: none;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .form-group input:hover {
+            border-color: #ff8fa3;
+            background-color: #ffffff;
         }
 
         .form-group input:focus {
-            border-color: #ff4e50;
-            outline: none;
+            background-color: #ffffff;
+            border-color: var(--cherry-pink);
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 4px rgba(255, 71, 126, 0.16);
         }
 
+        /* Tactile 3D "Jelly Toy" Button */
         .btn-primary {
-            background: #ff4e50;
-            color: #fff;
-            border: none;
-            padding: 0.8rem 1.2rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
             width: 100%;
+            margin-top: 0.6rem;
+            padding: 0.95rem 1.3rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            font-family: inherit;
+            color: #ffffff;
+            background: linear-gradient(180deg, #ff6b98 0%, var(--cherry-pink) 100%);
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            /* Cute 3D squishy bottom edge */
+            box-shadow:
+                0 5px 0 var(--cherry-deep),
+                0 10px 20px rgba(255, 71, 126, 0.32);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
         }
 
         .btn-primary:hover {
-            background: #f9d423;
-            color: #333;
+            transform: translateY(-2px);
+            box-shadow:
+                0 7px 0 var(--cherry-deep),
+                0 14px 24px rgba(255, 71, 126, 0.38);
         }
 
+        .btn-primary:active {
+            transform: translateY(3px);
+            box-shadow:
+                0 2px 0 var(--cherry-deep),
+                0 4px 10px rgba(255, 71, 126, 0.25);
+        }
+
+        /* Footer Link */
         .login-link {
-            margin-top: 1rem;
-            font-size: 0.85rem;
+            margin-top: 1.55rem;
+            padding-top: 1.1rem;
+            border-top: 2px dotted var(--border-solid);
+            font-size: 0.88rem;
+            color: var(--text-berry);
+            font-weight: 700;
         }
 
         .login-link a {
-            color: #ff4e50;
+            display: inline-block;
+            color: var(--cherry-pink);
+            background-color: var(--strawberry-cream);
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-weight: 800;
             text-decoration: none;
-            font-weight: 600;
+            margin-left: 4px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .error {
-            color: black;
-            position: absolute;
-            top: 3px;
-            left: 35%;
-            transform: translateX(-50%);
-            background: #ff4e50;
-            color: #fff;
-            padding: 0.2rem 0.3rem;
-            border-radius: 6px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            font-size: 0.85rem;
-            animation: fadeIn 0.3s ease;
+        .login-link a:hover {
+            background-color: #ffe0e9;
+            transform: scale(1.05);
         }
 
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translate(-50%, -10px);
+        /* =========================================
+   3. TABLET & SMALL LAPTOP (min-width: 600px)
+   ========================================= */
+        @media (min-width: 600px) {
+            body {
+                padding: 3rem 2rem;
             }
 
-            to {
+            .register-container {
+                max-width: 440px;
+            }
+
+            .register-container::before,
+            .register-container::after {
+                top: -28px;
+                width: 66px;
+                height: 66px;
+                box-shadow: inset 0 0 0 11px #ffc2d1;
+            }
+
+            .register-container::before {
+                left: 44px;
+            }
+
+            .register-container::after {
+                right: 44px;
+            }
+
+            .form-card {
+                padding: 2.6rem 2.3rem 2.35rem;
+                border-radius: 38px;
+            }
+
+            .form-card h2 {
+                font-size: 1.85rem;
+            }
+
+            .subtitle {
+                font-size: 0.94rem;
+                padding: 0.5rem 1.15rem;
+                margin-bottom: 1.85rem;
+            }
+
+            .subtitle::before {
+                width: 24px;
+                height: 24px;
+            }
+
+            .form-group {
+                margin-bottom: 1.3rem;
+            }
+
+            .form-group input[type="text"],
+            .form-group input[type="password"] {
+                padding: 0.92rem 1.2rem;
+            }
+
+            .btn-primary {
+                padding: 1rem 1.5rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* =========================================
+   4. DESKTOP & WIDE SCREENS (min-width: 1024px)
+   ========================================= */
+        @media (min-width: 1024px) {
+            .register-container {
+                max-width: 480px;
+            }
+
+            .register-container::before,
+            .register-container::after {
+                top: -32px;
+                width: 74px;
+                height: 74px;
+                box-shadow: inset 0 0 0 13px #ffc2d1;
+            }
+
+            .form-card {
+                padding: 3rem 2.75rem 2.6rem;
+                border-radius: 42px;
+            }
+
+            .form-card h2 {
+                font-size: 2rem;
+            }
+
+            .login-link {
+                font-size: 0.94rem;
+            }
+        }
+
+        /* Wrapper created automatically by JS so HTML stays untouched */
+        .plushie-pass-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Leave room on the right for the eye toggle button */
+        .plushie-pass-wrapper input {
+            padding-right: 2.9rem !important;
+        }
+
+        /* Hide typed characters ONLY when Kitty mask mode is active */
+        .plushie-pass-input {
+            color: transparent !important;
+            caret-color: var(--cherry-pink);
+            letter-spacing: 0.45em;
+            font-family: monospace !important;
+        }
+
+        /* Overlay container holding the Hello Kitty icons */
+        .plushie-overlay {
+            position: absolute;
+            inset: 0;
+            right: 2.8rem;
+            /* Stops before the eye button */
+            z-index: 2;
+            padding: 0.85rem 0 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Hello Kitty SVG icon sizing & pop animation */
+        .kitty-dot {
+            width: 24px;
+            height: 22px;
+            flex-shrink: 0;
+            animation: popKitty 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popKitty {
+            0% {
+                transform: scale(0.4);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: scale(1);
                 opacity: 1;
-                transform: translate(-50%, 0);
+            }
+        }
+
+        /* Cute Eye Toggle Button inside the right edge of input */
+        .eye-toggle-btn {
+            position: absolute;
+            right: 10px;
+            z-index: 3;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background-color: var(--strawberry-cream);
+            color: var(--cherry-pink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+
+        .eye-toggle-btn:hover {
+            background-color: #ffe0e9;
+            transform: scale(1.1);
+        }
+
+        .eye-toggle-btn:active {
+            transform: scale(0.94);
+        }
+
+        .eye-toggle-btn svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (min-width: 600px) {
+            .plushie-overlay {
+                padding: 0.92rem 0 0.92rem 1.2rem;
+            }
+        }
+
+
+        @keyframes popKitty {
+            0% {
+                transform: scale(0.4);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .plushie-overlay {
+                padding: 0.92rem 1.2rem;
             }
         }
     </style>
@@ -166,6 +553,95 @@
     </div>
 </body>
 <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const passInput = document.getElementById("id_password");
+        if (!passInput) return;
+
+        // 1. Wrap the input automatically without changing HTML
+        const wrapper = document.createElement("div");
+        wrapper.className = "plushie-pass-wrapper";
+        passInput.parentNode.insertBefore(wrapper, passInput);
+        wrapper.appendChild(passInput);
+
+        // 2. Create the Hello Kitty overlay layer
+        const overlay = document.createElement("div");
+        overlay.className = "plushie-overlay";
+        wrapper.appendChild(overlay);
+
+        // 3. Create the show/hide eye toggle button
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button"; // Prevents accidental form submission!
+        toggleBtn.className = "eye-toggle-btn";
+        toggleBtn.setAttribute("aria-label", "Show password");
+        wrapper.appendChild(toggleBtn);
+
+        // 4. Switch input to text visually while preserving password behavior
+        passInput.type = "text";
+        passInput.setAttribute("autocomplete", "current-password");
+        passInput.classList.add("plushie-pass-input");
+
+        // 5. Inline SVG Icons (Hello Kitty, Open Eye, Closed Cute Eyelash Eye)
+        const kittySVG = `
+        <svg class="kitty-dot" viewBox="0 0 64 56">
+            <path d="M14 22 L12 8 L24 15 Q32 13 40 15 L52 8 L50 22 C56 27 58 34 56 41 C53 49 43 52 32 52 C21 52 11 49 8 41 C6 34 8 27 14 22 Z" fill="#ffffff" stroke="#4a2c36" stroke-width="2.8" stroke-linejoin="round"/>
+            <ellipse cx="21" cy="34" rx="2.3" ry="3.2" fill="#4a2c36"/>
+            <ellipse cx="43" cy="34" rx="2.3" ry="3.2" fill="#4a2c36"/>
+            <ellipse cx="32" cy="38.5" rx="3.2" ry="2.2" fill="#ffd166" stroke="#4a2c36" stroke-width="1.8"/>
+            <path d="M4 31 L12 32 M3 36 L11 36 M5 41 L12 40 M60 31 L52 32 M61 36 L53 36 M59 41 L52 40" stroke="#4a2c36" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M44 13 C39 8 34 12 37 17 C39 20 43 18 44 16 C45 19 49 21 52 18 C55 15 52 9 47 12 Z" fill="#ff3366" stroke="#4a2c36" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="44.5" cy="15" r="3.2" fill="#ff3366" stroke="#4a2c36" stroke-width="1.8"/>
+        </svg>
+    `;
+
+        const eyeOpenSVG = `
+        <svg viewBox="0 0 24 24">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    `;
+
+        const eyeClosedSVG = `
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10c2.5 4 6 6 9 6s6.5-2 9-6"/>
+            <path d="M6 14l-1.5 2.5M12 16v3M18 14l1.5 2.5"/>
+        </svg>
+    `;
+
+        let isRevealed = false;
+        toggleBtn.innerHTML = eyeOpenSVG;
+
+        const updateKitties = () => {
+            if (isRevealed) {
+                overlay.innerHTML = "";
+            } else {
+                overlay.innerHTML = kittySVG.repeat(passInput.value.length);
+            }
+        };
+
+        // 6. Toggle between Hello Kitty plushies and visible text
+        toggleBtn.addEventListener("click", () => {
+            isRevealed = !isRevealed;
+
+            if (isRevealed) {
+                passInput.classList.remove("plushie-pass-input");
+                overlay.style.display = "none";
+                toggleBtn.innerHTML = eyeClosedSVG;
+                toggleBtn.setAttribute("aria-label", "Hide password");
+            } else {
+                passInput.classList.add("plushie-pass-input");
+                overlay.style.display = "flex";
+                toggleBtn.innerHTML = eyeOpenSVG;
+                toggleBtn.setAttribute("aria-label", "Show password");
+                updateKitties();
+            }
+
+            passInput.focus();
+        });
+
+        passInput.addEventListener("input", updateKitties);
+        updateKitties();
+    });
+
     const element = document.querySelector('.error')
     if (element) {
         setTimeout(() => {
