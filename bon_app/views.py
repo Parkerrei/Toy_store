@@ -548,7 +548,7 @@ def decrement_item(request, productId):
                 'success': True,
                 'qty': new_quantity,
                 'price': int(total_price_agg),
-                'message': 'Cart updated successfully' # Added message to support your frontend toast!
+                'message': 'Cart deducted successfully' # Added message to support your frontend toast!
             }, status=200)
             
     except Exception as e:
