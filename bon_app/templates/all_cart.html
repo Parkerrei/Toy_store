@@ -328,8 +328,8 @@
             margin-left: 45%;
             margin-top: 40px;
             padding: 8px;
-            background-color: #1f2937;
-            color: white;
+            background-color: #ffffff;
+            color: rgb(5, 5, 5);
         }
 
         dialog::backdrop {
@@ -619,7 +619,11 @@
                             if (quantity) {
                                 quantity.textContent = data.qty
                             }
-                        }
+                        } show_message.textContent = data.message
+                        show_message.showModal();
+                        setTimeout(() => {
+                            show_message.close();
+                        }, 2000);
                     })
                     .catch(error => {
                         show_message.textContent = error
@@ -711,7 +715,13 @@
                                         container_remove.style.opacity = '1';
                                     }
                                 }
-                            } else {
+                                show_dialog.textContent = data.message
+                                show_dialog.showModal()
+                                setTimeout(() => {
+                                    show_dialog.close()
+                                }, 3000);
+                            }
+                            else {
                                 // Completely remove item card from the DOM
                                 if (container_remove) {
                                     container_remove.remove();
