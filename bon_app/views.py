@@ -532,7 +532,7 @@ def decrement_item(request, productId):
 
                 # update the python object so aggregate function can see the updated value
                 new_quantity  = item_in_cart.quantity - 1
-                 
+         
             else:
                 Product.objects.filter(id=item_in_cart.product_id).update(stock=F('stock') + 1)
                 item_in_cart.delete()
@@ -542,6 +542,7 @@ def decrement_item(request, productId):
             total_price_agg = CartItem.objects.filter(user_cart=request.user).aggregate(
                 total=Sum(F('quantity') * F('product__price'))
             )['total'] or 0
+            
 
             return JsonResponse({
                 'success': True,
