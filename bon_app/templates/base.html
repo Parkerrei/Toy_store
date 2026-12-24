@@ -10,13 +10,8 @@
             --pink: #f5d7e0d8;
             --pink-light: #ffacc6ee;
             --primary: #4ade80;
-            /* Vibrant, fresh green */
-            --primary-hover: #22c55e;
+            --dark-bg: black;
             /* Darker green for hover states */
-            --dark-bg: #3f463f8c;
-            /* Sleek dark slate */
-            --text-main: #1f2937;
-            --text-muted: #4e535ee5;
             --radius-lg: 5px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -88,11 +83,6 @@
             flex-direction: row;
             gap: 5px;
         }
-
-        .back-btn {
-            border: none;
-        }
-
         .nav-bar {
             display: flex;
             gap: 12px;
@@ -113,7 +103,7 @@
         nav a:hover {
             background: white;
             color: var(--dark-bg);
-            border-color: white;
+            border-color: rgba(255, 255, 255, 0);
         }
 
         /* 📦 RESPONSIVE PRODUCT GRID */
@@ -154,7 +144,7 @@
             font-size: 1.15rem;
             font-weight: 600;
             margin-bottom: 12px;
-            color: var(--text-main);
+            color: var(--dark-bg);
             line-height: 1.4;
             /* Prevents long titles from breaking the card layout */
             display: -webkit-box;
@@ -199,19 +189,15 @@
             transition: var(--transition);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-        }
-
-        /* Primary "Add to Cart" Button */
-        .cart-btn {
-            background-color: var(--primary);
+            background-color: var(--pink-light);
             color: var(--dark-bg);
             margin-bottom: 8px;
             margin-top: auto;
-            /* Always pushes buttons neatly to the bottom */
         }
 
+
         .cart-btn:hover {
-            background-color: var(--primary-hover);
+            background-color: var(--primary);
         }
 
 
@@ -307,6 +293,11 @@
             width: 100%;
             z-index: 1000;
             transition: transform 0.3s ease;
+        }
+
+        .price {
+            color: black;
+            margin: 0;
         }
     </style>
 
