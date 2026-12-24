@@ -599,8 +599,8 @@
     document.addEventListener('DOMContentLoaded', () => {
         const review_container = document.querySelector('.review_container')
         if (review_container) {
-            const has_review = review_container.dataset.hasReviews === 'true';
-            review_container.style.display = has_review ? 'flex' : 'none';
+            const has_review = review_container.dataset.hasReviews === 'true';            // strict check 
+            review_container.style.display = has_review ? 'flex' : 'none';                // ternary operator
         }
     })
 
