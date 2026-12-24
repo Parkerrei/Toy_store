@@ -217,9 +217,19 @@
             transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
         }
 
-        .product-grid>*>a img {
+        .product-grid>*>a {
             display: block;
             width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .product-grid>*>a img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .product-grid>*:hover {
@@ -259,17 +269,6 @@
         .product-grid button.cart-btn:hover {
             background-color: black;
             color: var(--bg-main);
-        }
-
-        /* Secondary Button handling if two exist on the card structure */
-        .product-grid button:nth-of-type(2) {
-            background-color: var(--bg-surface-hover);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-
-        .product-grid button:nth-of-type(2):hover {
-            background-color: #3B434D;
         }
 
         /* Loading/Processing State Style adjustments */
