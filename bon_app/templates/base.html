@@ -24,15 +24,31 @@
             padding: 0;
         }
 
+        html,
         body {
+            overflow-x: clip;
+            overflow-y: auto;
+            height: auto;
+            max-width: 100%;
+            overflow: hidden;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             /* color: var(--text-main); */
             background-color: var(--pink);
         }
 
+        @media(max-width:600px) {
+
+            nav,
+            .parent_class {
+                flex-wrap: wrap;
+                padding: 8px;
+                gap: 8px;
+            }
+        }
+
         /* 🧭 MODERN NAVIGATION BAR */
         nav {
-
+            width: 100%;
             font-size: large;
             font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
             font-style: oblique;
@@ -83,6 +99,7 @@
             flex-direction: row;
             gap: 5px;
         }
+
         .nav-bar {
             display: flex;
             gap: 12px;
@@ -121,7 +138,9 @@
         /* 🏷️ INDIVIDUAL PRODUCT CARD */
         .itm-container {
             box-shadow: 0 0 15px rgba(163, 17, 17, 0.932);
-
+            max-width: 100%;
+            margin: 0 !important;
+            width: 100% !important;
             display: flex;
             flex-direction: column;
             background: white;
@@ -160,7 +179,9 @@
 
         /* 📷 RESPONSIVE & IMAGE ZOOM EFFECT */
         .itm-container img {
-            width: 100%;
+            height: auto;
+            display: block;
+            max-width: 100%;
             aspect-ratio: 4 / 3;
             /* Perfect standard e-commerce landscape aspect ratio */
             object-fit: cover;
