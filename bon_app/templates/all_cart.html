@@ -382,19 +382,7 @@
             pointer-events: none;
         }
 
-
         .show-when-cart-empty {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: var(--text-muted);
-            background: white;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            display: none;
-        }
-
-        .show-when-cart-empty.open {
-            display: block;
             text-align: center;
             padding: 4rem 2rem;
             color: var(--text-muted);
@@ -530,7 +518,8 @@
                 {% empty %}
                 <div class="show-when-cart-empty">
                     <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem;">Your cart is completely
-                        empty.</p>
+                        empty.
+                    </p>
                     <p style="font-size: 0.95rem;">Add items to your cart to see them here.</p>
                 </div>
                 {% endfor %}
@@ -690,6 +679,7 @@
                 let container_remove = document.getElementById(`id-${productId}`);
                 let quantity = document.getElementById(`qty-${productId}`);
                 let previous_quantity = quantity ? quantity.textContent : '0';
+                let cartContainer = document.querySelector('.cart-list')
 
                 // 2. Optimistic UI update
                 if (quantity) {
@@ -747,7 +737,15 @@
                                 // Completely remove item card from the DOM
                                 if (container_remove) {
                                     container_remove.remove();
-                                    show_when_cart_empty.classList.add('open')
+                                }
+                                // Show empty cart message if no product cards remain
+                                if (cartContainer && cartContainer.querySelectorAll('.cart-item-card').length === 0) {
+                                    cartContainer.innerHTML = `
+                                    <div class="show-when-cart-empty">
+                                        <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem;">Your cart is completely empty.</p>
+                                        <p style="font-size: 0.95rem;">Add items to your cart to see them here.</p>
+                                    </div>
+                                `;
                                 }
                             }
                         } else {
@@ -763,6 +761,7 @@
                             container_remove.style.opacity = '1';
                         }
                         if (show_dialog) {
+                            show_dialog.textContent = error.message || 'something went wrong'
                             show_dialog.showModal();
                             setTimeout(() => {
                                 show_dialog.close();
@@ -775,6 +774,8 @@
             });
         });
     });
+
+
 
     // initiate cart checkout
     document.addEventListener('DOMContentLoaded', () => {
