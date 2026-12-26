@@ -185,3 +185,15 @@ SESSION_EXPIRE_AT_BROWSERS_CLOSE = False
 SESSION_SAVE_EVERY_REQUEST =  True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
+
+# OPTION A: Local Testing (Prints the reset link in your VS Code / terminal)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# OPTION B: Real Emails via Gmail (Uncomment when ready to go live)
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'https://gmail.com'
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
+# EMAIL_HOST_USER = 'your_store_email@gmail.com'
+# EMAIL_HOST_PASSWORD = 'your_16_char_google_app_password'
+# DEFAULT_FROM_EMAIL = 'Chery Store <your_store_email@gmail.com>'
