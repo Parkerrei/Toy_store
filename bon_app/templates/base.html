@@ -5,19 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ category.name }} | Shop</title>
+
     <style>
         :root {
             --pink: #f5d7e0d8;
             --pink-light: #ffacc6ee;
             --primary: #4ade80;
             --dark-bg: black;
-            /* Darker green for hover states */
             --radius-lg: 5px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Global resets for a clean foundation */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -26,26 +25,26 @@
 
         html,
         body {
-            overflow-x: clip;
-            overflow-y: auto;
-            height: auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             max-width: 100%;
-            overflow: hidden;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: var(--pink);
         }
 
-        @media(max-width:600px) {
-
-            nav,
-            .parent_class {
-                flex-wrap: wrap;
-                padding: 8px;
-                gap: 8px;
-            }
+        /* 🧭 MOBILE-FIRST NAVIGATION BAR (Default = Mobile <= 600px) */
+        .parent_class {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: auto;
+            transition: transform 0.3s ease;
+            padding: 8px;
         }
 
-        /* 🧭 MODERN NAVIGATION BAR */
         nav {
             width: 100%;
             font-size: large;
@@ -54,11 +53,28 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 8px;
-            background-color: rgb(248, 103, 127);
-            color: white;
             flex-wrap: wrap;
-            gap: 12px;
+            padding: 8px;
+            gap: 8px;
+            color: white;
+            background-color: rgb(248, 103, 127);
+            padding: 10px;
+        }
+
+        /* Desktop / Tablet Navbar (> 600px) */
+        @media (min-width: 601px) {
+            .parent_class {
+                background-color: transparent;
+                border: 1px solid var(--pink-light);
+                background-color: rgb(248, 103, 127);
+                padding: 10px;
+            }
+
+            nav {
+                padding: 12px 8px;
+                gap: 12px;
+                background-color: rgb(248, 103, 127);
+            }
         }
 
         select {
@@ -101,6 +117,7 @@
 
         .nav-bar {
             display: flex;
+            flex-wrap: wrap;
             gap: 12px;
         }
 
@@ -122,24 +139,24 @@
             border-color: rgba(255, 255, 255, 0);
         }
 
-        /* 📦 RESPONSIVE PRODUCT GRID */
+        /* 📦 MOBILE-FIRST FLEX PRODUCT CONTAINER */
         .product-cart {
-            display: grid;
-            /* Automatically handles columns based on screen size (desktop, tablet, mobile) */
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
-            padding: 40px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 24px 5%;
             max-width: 1400px;
             margin: 0 auto;
             width: 100%;
         }
 
-        /* 🏷️ INDIVIDUAL PRODUCT CARD */
+        /* 🏷️ INDIVIDUAL PRODUCT CARD (Mobile Default: 1 column full width) */
         .itm-container {
-            box-shadow: 0 0 15px rgba(163, 17, 17, 0.932);
+            flex: 1 1 100%;
             max-width: 100%;
-            margin: 0 !important;
-            width: 100% !important;
+            box-shadow: 0 0 15px rgba(163, 17, 17, 0.932);
+            margin: 0;
             display: flex;
             flex-direction: column;
             background: white;
@@ -147,9 +164,37 @@
             border: 1px solid #f3f4f6;
             overflow: hidden;
             padding: 16px;
-            /* Internal breathing room */
-            /* box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02); */
             transition: var(--transition);
+        }
+
+        /* Tablet & Desktop: Cards behave like minmax(280px, 1fr) */
+        @media (min-width: 640px) {
+            .product-cart {
+                justify-content: flex-start;
+                gap: 30px;
+                padding: 40px 5%;
+            }
+
+            .itm-container {
+                /* Matches minmax(280px, 1fr) while keeping last-row cards neat */
+                flex: 1 1 280px;
+                max-width: calc(50% - 15px);
+                /* 2 columns on tablet */
+            }
+        }
+
+        @media (min-width: 960px) {
+            .itm-container {
+                max-width: calc(33.333% - 20px);
+                /* 3 columns on small desktop */
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .itm-container {
+                max-width: calc(25% - 22.5px);
+                /* 4 columns on wide desktop */
+            }
         }
 
         .itm-container:hover {
@@ -164,7 +209,6 @@
             margin-bottom: 12px;
             color: var(--dark-bg);
             line-height: 1.4;
-            /* Prevents long titles from breaking the card layout */
             display: -webkit-box;
             line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -180,16 +224,15 @@
         .itm-container img {
             height: auto;
             display: block;
+            width: 100%;
             max-width: 100%;
             aspect-ratio: 4 / 3;
-            /* Perfect standard e-commerce landscape aspect ratio */
             object-fit: cover;
             object-position: center;
             border-radius: calc(var(--radius-lg) - 4px);
             margin-bottom: 16px;
             transition: var(--transition);
             background-color: #f3f4f6;
-            /* Fallback skeleton color while loading */
         }
 
         .itm-container:hover img {
@@ -215,11 +258,9 @@
             margin-top: auto;
         }
 
-
         .cart-btn:hover {
             background-color: var(--primary);
         }
-
 
         /* Pure CSS Circle Spinner */
         .btn-spinner {
@@ -227,11 +268,9 @@
             height: 16px;
             border: 2px solid rgba(255, 255, 255, 0.3);
             border-top-color: #ffffff;
-            /* Match your text color */
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
             margin-left: 8px;
-            /* Gap between "Buy" text and spinner */
         }
 
         @keyframes spin {
@@ -240,7 +279,6 @@
             }
         }
 
-        /* Utility to hide the spinner by default */
         .hidden {
             display: none !important;
         }
@@ -248,8 +286,8 @@
         dialog {
             border: 1px solid grey;
             border-radius: 5px;
-            margin-left: 45%;
-            margin-top: 40px;
+            margin: 40px auto 0;
+            /* Centered safely across mobile & desktop */
             padding: 8px;
             background-color: #1f2937;
             color: white;
@@ -257,11 +295,8 @@
 
         dialog::backdrop {
             background-color: rgba(0, 0, 0, 0.3);
-            /* Dim the background slightly */
             backdrop-filter: blur(5px);
-            /* This blurs the background content */
             transition: all 0.3s ease;
-            /* Smooth transition */
         }
 
         footer {
@@ -276,27 +311,22 @@
 
         .icon-svg {
             display: flex;
-
         }
 
         .heart-i {
             position: relative;
             display: inline-block;
-            /* Re-applies your h1 text gradient so the stem matches the rest of the letters */
             background: inherit;
             -webkit-background-clip: text;
             background-clip: text;
-            /* -webkit-text-fill-color: transparent; */
         }
 
         .i-heart {
             position: absolute;
             top: 0.1em;
-            /* Adjusts vertical height above the stem */
             left: 55%;
             transform: translateX(-50%);
             width: 0.34em;
-            /* Scales automatically with your h1 font-size */
             height: 0.34em;
             pointer-events: none;
         }
@@ -305,21 +335,13 @@
             transform: translateY(-100%);
         }
 
-        .parent_class {
-            position: sticky;
-            /* Required so it stays at the top of the screen while scrolling */
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: transform 0.3s ease;
-        }
-
         .price {
             color: black;
             margin: 0;
         }
     </style>
+
+
 
 </head>
 
