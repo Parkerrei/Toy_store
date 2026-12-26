@@ -43,8 +43,8 @@
     <div class="nav-bar">
         <h1>{{ category.name }}</h1>
         <a href="{% url 'show_user_cart_items' %}">cart</a>
-        <a href="{% url 'user_log_in' %}">log in</a>
-        <a href="{% url 'signup_user' %}">Sign up</a>
+        <a href="{% url 'user_log_in' %}?next={{request.get_full_path}}">log in</a>
+        <a href="{% url 'signup_user' %}?next={{request.get_full_path}}">Sign up</a>
         <select name="" id="" onchange="if(this.value) location.href = this.value">
             {% for category in category_list %}
             {% if category.slug %}
@@ -55,7 +55,7 @@
     </div>
     {% else %}
     <div class="ctg-name">
-        <a  class="logo-link" href="{% url 'main_page' %}">
+        <a class="logo-link" href="{% url 'main_page' %}">
             <div class="icon-svg">
                 <svg xmlns="http://w3.org" viewBox="0 0 72 68" width="36" height="34" fill="none" stroke="#800020"
                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,7 +93,7 @@
     <div class="nav-bar">
         <h1>{{ category.name }}</h1>
         <a href="{% url 'show_user_cart_items' %}">cart</a>
-        <a href="{% url 'user_log_out' %}">Log Out</a>
+        <a href="{% url 'user_log_out' %}?next={{request.get_full_path}}">Log Out</a>
         <select name="" id="" onchange="if(this.value) location.href = this.value">
             {% for category in category_list %}
             {% if category.slug %}
