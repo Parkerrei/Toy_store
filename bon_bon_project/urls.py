@@ -21,11 +21,42 @@ from django.contrib import admin
 from django.urls import path,include
 from django.conf import settings 
 from django.conf.urls.static import static
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('bon_app.urls')),
+    
+  # 1. Enter email to request reset link
+    path('password-reset/', 
+         auth_views.PasswordResetView.as_view(
+             template_name='password_reset.html',
+             email_template_name='password_reset_email.html',
+             success_url='/password-reset/done/'
+         ), 
+         name='password_reset'),
 
+    # 2. "Check your inbox" confirmation page
+    path('password-reset/done/', 
+         auth_views.PasswordResetDoneView.as_view(
+             template_name='password_reset_done.html'
+         ), 
+         name='password_reset_done'),
+
+    # 3. Link clicked from email -> Enter new password
+    path('password-reset-confirm/<uidb64>/<token>/', 
+         auth_views.PasswordResetConfirmView.as_view(
+             template_name='password_reset_confirm.html',
+             success_url='/password-reset-complete/'
+         ), 
+         name='password_reset_confirm'),
+
+    # 4. "Password successfully changed" page
+    path('password-reset-complete/', 
+         auth_views.PasswordResetCompleteView.as_view(
+             template_name='password_reset_complete.html'
+         ), 
+         name='password_reset_complete'),
 ]
 if settings.DEBUG:
     import debug_toolbar
