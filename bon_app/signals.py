@@ -8,6 +8,7 @@ from django.db import transaction, connection
 
 logger = logging.getLogger(__name__)
 @receiver(user_logged_in)
+# IF ANY CART , MERGE ANONYMOUS CART ONCE LOGIN 
 def merge_anony_cart_once_logged_in(sender, request,user, **kwargs):
     """signal function to transfer session cart items to the database cart."""
     session_cart = request.session.get('anonymous_cart',{})
