@@ -121,7 +121,7 @@
             gap: 12px;
         }
 
-        nav a {
+        nav a:not(.logo-link) {
             text-transform: capitalize;
             padding: 8px 18px;
             border-radius: var(--radius-sm);
@@ -133,7 +133,13 @@
             transition: var(--transition);
         }
 
-        nav a:hover {
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a:not(.logo-link).hover {
             background: white;
             color: var(--dark-bg);
             border-color: rgba(255, 255, 255, 0);
