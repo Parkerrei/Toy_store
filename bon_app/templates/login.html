@@ -548,6 +548,7 @@
             </form>
             <p class="login-link">
                 New here? <a href="{% url 'signup_user' %}?next={{ request.GET.next|default:'' }}">Create an account</a>
+                <a href="{% url 'password_reset' %}">Forgot Password</a>
             </p>
         </div>
     </div>
