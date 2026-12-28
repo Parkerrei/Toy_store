@@ -509,10 +509,12 @@
                     </div>
 
                     <div class="qty-controller">
-                        <button class="qty-btn decrement-btn" data-id="{{ detail.id }}" id="minus"><big>-</big>
+                        <button class="qty-btn decrement-btn" data-price="{{detail.product.price}}"
+                            data-id="{{ detail.id }}" id="minus"><big>-</big>
                         </button>
                         <p id="qty-{{ detail.id }}" class="quantity-text">{{ detail.quantity }}</p>
-                        <button class="qty-btn increment-btn" data-id="{{ detail.id }}" id="plus">+</button>
+                        <button class="qty-btn increment-btn" data-price="{{detail.product.price}}"
+                            data-id="{{ detail.id }}" id="plus">+</button>
                     </div>
                 </div>
                 {% empty %}
@@ -607,8 +609,13 @@
                     let number_of_quantity = parseInt(quantity.textContent, 10) || 0;
                     number_of_quantity += 1;
                     quantity.textContent = number_of_quantity;
+                } if (total) {
+                    // Strips '₹', commas, or spaces so "₹1,200" cleanly becomes 1200
+                    let current_total = parseInt(total.textContent.replace(/\D/g, ''), 10) || 0;
+                    let unit_price = parseInt(btn.dataset.price, 10) || 0;
+                    let new_total = current_total + unit_price;
+                    total.textContent = new_total;
                 }
-
                 fetch(`/increment_item/${productId}/`, {
                     'method': 'POST',
                     headers: {
@@ -648,7 +655,7 @@
 
     // 2. DECREMENT HANDLING
     document.addEventListener('DOMContentLoaded', () => {
-        const price_tag = document.querySelector('.total_price');
+
         const decrementButtons = document.querySelectorAll('.decrement-btn');
         const tokenElement = document.getElementById('token');
         const token = tokenElement ? tokenElement.value : '';
@@ -676,6 +683,7 @@
                 }
 
                 // Matches card id: id-{{ detail.id }} and quantity id: qty-{{ detail.id }}
+                const total_price = document.querySelector('.total_price');
                 let container_remove = document.getElementById(`id-${productId}`);
                 let quantity = document.getElementById(`qty-${productId}`);
                 let previous_quantity = quantity ? quantity.textContent : '0';
@@ -695,6 +703,11 @@
                             container_remove.style.opacity = '0.5';
                         }
                     }
+                } if (total_price) {
+                    let current_total = parseInt(total_price.textContent.replace(/\D/g, ''), 10) || 0
+                    let price = parseInt(btn.dataset.price, 10) || 0
+                    let new_total = current_total - price
+                    total_price.textContent = new_total
                 }
 
                 // 3. Network Request to Django Endpoint
@@ -715,8 +728,8 @@
                     .then(data => {
                         if (data.success) {
                             // Update Grand Total summary
-                            if (price_tag && data.price !== undefined) {
-                                price_tag.textContent = `₹ ${data.price}`;
+                            if (total_price && data.price !== undefined) {
+                                total_price.textContent = `₹ ${data.price}`;
                             }
 
                             // Final state sync matching database resolution
