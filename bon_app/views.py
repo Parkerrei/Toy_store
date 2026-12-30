@@ -128,7 +128,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
             product = get_object_or_404(Product,id=productId)
             next_url = reverse('dedicated_product_page',kwargs={'slug':product.slug})
         
-        login_url = f"{reverse('logged')}?next={next_url}"
+        login_url = f"{reverse('user_log_in')}?next={next_url}"
         
         # 2: Return a json response with 401 Unauthorized and the login url for the frontend to redirect the user
         return JsonResponse({'authenticated':False,
