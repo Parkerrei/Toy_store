@@ -115,9 +115,12 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
     if request.method != 'POST':
         return JsonResponse({'error': 'Method not allowed'}, status=405)
     
-    # 2: Ensure user is authenticated before proceeding
+    # 2: safe json parsing for unauthenticated redirect handling
     if not request.user.is_authenticated:
-        data = json.loads(request.body or {})
+        try:
+            data = json.loads(request.body.decode('utf-8') or '{}')
+        except (json.JSONDecodeError , UnicodeDecodeError):
+            data = {}
         next_url = data.get('next')
 
         # check if next parameter exist in body and also prevent open redirect attack
@@ -146,8 +149,8 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
 
             # cache the data before we call razorPay api for order
             amount_paise = toy_to_buy.round_to_paise()     
-            item_name = toy_to_buy.name
             item_id_in_str = str(toy_to_buy.id)
+            receipt_id = f"rcpt_{item_id_in_str}_{uuid.uuid4().hex[:8]}"
 
     except Product.DoesNotExist:
         return JsonResponse({'error': 'Product not found'}, status=404)
@@ -160,40 +163,40 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
             'notes': {
                 'email':request.user.email,
                 'user': request.user.username,
-                'item': item_name,
+                'item': item_id_in_str,
                 'item_id':item_id_in_str,
             },
-            'receipt': f'rcpt_{item_id_in_str}',
+            'receipt': receipt_id,
         })
-       
-        try:
-            with transaction.atomic():
-                # Phase 3: Save the Razorpay order details with pending status 
-                user_order = Order.objects.create(
-                    user=request.user,
-                    order_id=order['id'],
-                    amount = order['amount'],
-                    status='PENDING',
-                )
-
-                # create order item right after order is created 
-                OrderItems.objects.create(
-                    order = user_order,
-                    product_id = toy_to_buy.id,
-                    price = toy_to_buy.price,
-                    quantity = 1
-                )
-                           
-        except Exception as db_err:
-            logger.error(f"Database error while saving Razorpay order: {db_err}")
-            return JsonResponse({'error': 'Failed to save order details. Please try again later.'}, status=500)
-
     except Exception as api_err:
         # Log the exact Razorpay API failure to your terminal console
         import traceback
         print(traceback.format_exc())
         logger.error(f"Razorpay API failure: {api_err}")
         return JsonResponse({'error': 'Failed to create Razorpay order. Please try again later.'}, status=500)
+       
+    try:
+        with transaction.atomic():
+        # Phase 3: Save the Razorpay order details with pending status 
+            user_order = Order.objects.create(
+                    user=request.user,
+                    order_id=order['id'],
+                    amount = order['amount'],
+                    status='PENDING',
+                )
+
+        # create order item right after order is created 
+        OrderItems.objects.create(
+                    order = user_order,
+                    product_id = toy_to_buy.id,
+                    price = toy_to_buy.price,
+                    quantity = 1
+                )
+                           
+    except Exception as db_err:
+        logger.error(f"Database error while saving Razorpay order: {db_err}")
+        return JsonResponse({'error': 'Failed to save order details. Please try again later.'}, status=500)
+
    
     # Phase 4: Return success data
     return JsonResponse({
