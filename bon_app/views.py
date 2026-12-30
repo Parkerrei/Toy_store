@@ -538,6 +538,7 @@ def decrement_item(request, productId):
                 item_in_cart.delete()
                 new_quantity = 0  # Let the execution flow down naturally! 
 
+            
             # Calculate total remaining price
             total_price_agg = CartItem.objects.filter(user_cart=request.user).aggregate(
                 total=Sum(F('quantity') * F('product__price'))
