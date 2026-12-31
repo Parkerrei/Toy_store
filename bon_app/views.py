@@ -177,30 +177,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         print(traceback.format_exc())
         logger.error(f"Razorpay API failure: {api_err}")
         return JsonResponse({'error': 'Failed to create Razorpay order. Please try again later.'}, status=500)
-       
-    # try:
-    #     with transaction.atomic():
-    #     # Phase 3: Save the Razorpay order details with pending status 
-    #         user_order = Order.objects.create(
-    #                 user=request.user,
-    #                 order_id=order['id'],
-    #                 amount = order['amount'],
-    #                 status='PENDING',
-    #             )
-        
-    #     # create order item right after order is created 
-    #         OrderItems.objects.create(
-    #                 order = user_order,
-    #                 product_id = toy_to_buy.id,
-    #                 price = toy_to_buy.price,
-    #                 quantity = 1
-    #             )
-        
-    # except Exception as db_err:
-    #     logger.error(f"Database error while saving Razorpay order: {db_err}")
-    #     return JsonResponse({'error': 'Failed to save order details. Please try again later.'}, status=500)
 
-   
     # Phase 4: Return success data
     return JsonResponse({
         'key': settings.RAZORPAY_KEY_ID,
