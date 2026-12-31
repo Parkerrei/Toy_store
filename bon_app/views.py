@@ -3,10 +3,9 @@ from .forms import UserForm,logged_in,ReviewCommentForm
 from django.contrib.auth import authenticate,login,logout
 import razorpay
 from django.conf import settings
-from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.http import JsonResponse
-from .models import Category,Product,CartItem,Order,OrderItems,Payment,ThumbnailImages,Review
+from .models import Category,Product,CartItem,Order,OrderItems,Payment,Review
 from django.db import transaction
 from django.db.models import F,Sum,When,Case,PositiveBigIntegerField
 import json
