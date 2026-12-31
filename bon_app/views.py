@@ -163,6 +163,8 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
                 'email':request.user.email,
                 'user': request.user.username,
                 'item_id':item_id_in_str,
+                "user_id": str(request.user.id),
+                "product_id": str(product.id),
             },
             'receipt': receipt_id,
         })
@@ -173,27 +175,27 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         logger.error(f"Razorpay API failure: {api_err}")
         return JsonResponse({'error': 'Failed to create Razorpay order. Please try again later.'}, status=500)
        
-    try:
-        with transaction.atomic():
-        # Phase 3: Save the Razorpay order details with pending status 
-            user_order = Order.objects.create(
-                    user=request.user,
-                    order_id=order['id'],
-                    amount = order['amount'],
-                    status='PENDING',
-                )
+    # try:
+    #     with transaction.atomic():
+    #     # Phase 3: Save the Razorpay order details with pending status 
+    #         user_order = Order.objects.create(
+    #                 user=request.user,
+    #                 order_id=order['id'],
+    #                 amount = order['amount'],
+    #                 status='PENDING',
+    #             )
         
-        # create order item right after order is created 
-            OrderItems.objects.create(
-                    order = user_order,
-                    product_id = toy_to_buy.id,
-                    price = toy_to_buy.price,
-                    quantity = 1
-                )
+    #     # create order item right after order is created 
+    #         OrderItems.objects.create(
+    #                 order = user_order,
+    #                 product_id = toy_to_buy.id,
+    #                 price = toy_to_buy.price,
+    #                 quantity = 1
+    #             )
         
-    except Exception as db_err:
-        logger.error(f"Database error while saving Razorpay order: {db_err}")
-        return JsonResponse({'error': 'Failed to save order details. Please try again later.'}, status=500)
+    # except Exception as db_err:
+    #     logger.error(f"Database error while saving Razorpay order: {db_err}")
+    #     return JsonResponse({'error': 'Failed to save order details. Please try again later.'}, status=500)
 
    
     # Phase 4: Return success data
@@ -205,6 +207,85 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         'order_id': order['id'],
         'receipt': order['receipt']
     })
+# views.py
+import json
+import razorpay
+from django.conf import settings
+from django.db import transaction
+from django.db.models import F
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from .models import Order, OrderItem, Product
+
+client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
+
+
+def finalize_paid_order(razorpay_order_id, razorpay_payment_id):
+    with transaction.atomic():
+        # 1. Idempotency check: prevent duplicate orders if webhook fires twice
+        if Order.objects.filter(razorpay_order_id=razorpay_order_id).exists():
+            return
+
+        # 2. Fetch the trusted order from Razorpay API to read 'notes'
+        rzp_order = client.order.fetch(razorpay_order_id)
+        notes = rzp_order.get("notes", {})
+
+        user_id = int(notes["user_id"])
+        product_id = int(notes["product_id"])
+        quantity = int(notes["quantity"])
+
+        # 3. Lock the product row and deduct stock
+        product = Product.objects.select_for_update().get(id=product_id)
+
+        order = Order.objects.create(
+            user_id=user_id,
+            razorpay_order_id=razorpay_order_id,
+            razorpay_payment_id=razorpay_payment_id,
+            status="PAID",
+        )
+        OrderItem.objects.create(
+            order=order,
+            product=product,
+            quantity=quantity,
+            price=product.price,
+        )
+
+        product.stock = F("stock") - quantity
+        product.save(update_fields=["stock"])
+
+
+@csrf_exempt
+@require_POST
+def razorpay_webhook(request):
+    # 1. Get raw body string and signature header
+    webhook_body = request.body.decode("utf-8")
+    webhook_signature = request.headers.get("X-Razorpay-Signature", "")
+
+    # 2. Verify authenticity using your webhook secret
+    try:
+        client.utility.verify_webhook_signature(
+            webhook_body,
+            webhook_signature,
+            settings.RAZORPAY_WEBHOOK_SECRET,
+        )
+    except razorpay.errors.SignatureVerificationError:
+        return JsonResponse({"error": "Invalid signature"}, status=400)
+
+    # 3. Parse JSON event
+    payload = json.loads(webhook_body or "{}")
+    event = payload.get("event")
+    print(f"Webhook received: {event}")
+
+    if event == "payment.captured":
+        payment = payload["payload"]["payment"]["entity"]
+        finalize_paid_order(
+            razorpay_order_id=payment["order_id"],
+            razorpay_payment_id=payment["id"],
+        )
+
+    # Always return 200 OK so Razorpay knows you received it
+    return JsonResponse({"status": "ok"}, status=200)
 
 
 # Razorpay signature verification endpoint
