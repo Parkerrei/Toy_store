@@ -186,7 +186,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
                 )
 
         # create order item right after order is created 
-        OrderItems.objects.create(
+            OrderItems.objects.create(
                     order = user_order,
                     product_id = toy_to_buy.id,
                     price = toy_to_buy.price,
