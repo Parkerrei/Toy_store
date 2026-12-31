@@ -183,7 +183,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
                     amount = order['amount'],
                     status='PENDING',
                 )
-
+        
         # create order item right after order is created 
             OrderItems.objects.create(
                     order = user_order,
@@ -191,6 +191,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
                     price = toy_to_buy.price,
                     quantity = 1
                 )
+        
                            
     except Exception as db_err:
         logger.error(f"Database error while saving Razorpay order: {db_err}")
