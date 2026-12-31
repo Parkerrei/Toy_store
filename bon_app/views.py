@@ -17,6 +17,9 @@ import time
 from django.core.cache import cache
 from django.views.decorators.http import require_POST
 from django.urls import reverse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+
 
 # User signup view
 def signup_user(request):
@@ -207,16 +210,6 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         'order_id': order['id'],
         'receipt': order['receipt']
     })
-# views.py
-import json
-import razorpay
-from django.conf import settings
-from django.db import transaction
-from django.db.models import F
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
-from .models import Order, OrderItem, Product
 
 client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
 
@@ -244,7 +237,7 @@ def finalize_paid_order(razorpay_order_id, razorpay_payment_id):
             razorpay_payment_id=razorpay_payment_id,
             status="PAID",
         )
-        OrderItem.objects.create(
+        OrderItems.objects.create(
             order=order,
             product=product,
             quantity=quantity,
