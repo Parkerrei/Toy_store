@@ -188,9 +188,6 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         'receipt': order['receipt']
     })
 
-client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
-
-
 def finalize_paid_order(razorpay_order_id, razorpay_payment_id):
     with transaction.atomic():
         # 1. Idempotency check: prevent duplicate orders if webhook fires twice
