@@ -294,10 +294,7 @@ def cryptographic_signature_check(request):
         return JsonResponse({"error": "Signature verification failed"}, status=400)       
             
     try:
-        finalize_paid_order(
-            razorpay_order_id=data["razorpay_order_id"],
-            razorpay_payment_id=data["razorpay_payment_id"],
-        )
+        finalize_paid_order(razorpay_order_id=data["razorpay_order_id"],razorpay_payment_id=data["razorpay_payment_id"],)
     except OrderFinalizationError as exc:
         logger.error("Finalization error for order %s: %s", data["razorpay_order_id"], exc)
         return JsonResponse({"error": str(exc),"payment_id": data["razorpay_payment_id"],},status=422,)
