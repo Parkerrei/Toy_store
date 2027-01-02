@@ -152,6 +152,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
             amount_paise = toy_to_buy.round_to_paise()     
             item_id_in_str = str(toy_to_buy.id)
             receipt_id = f"rcpt_{item_id_in_str}_{uuid.uuid4().hex[:8]}"
+            quantity = 1  # Since this is a single item checkout, quantity is always 1
 
     except Product.DoesNotExist:
         return JsonResponse({'error': 'Product not found'}, status=404)
@@ -167,6 +168,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
                 'user_id': str(request.user.id),
                 'item_id':item_id_in_str,
                 'product_id': str(product.id),
+                'quantity':str(quantity),
             },
             'receipt': receipt_id,
         })
