@@ -187,6 +187,7 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
         'receipt': order['receipt']
     })
 
+# helper function to finalize paid order after razorpay webhook verification
 def finalize_paid_order(razorpay_order_id, razorpay_payment_id):
     with transaction.atomic():
         # 1. Idempotency check: prevent duplicate orders if webhook fires twice
