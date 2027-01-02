@@ -286,6 +286,10 @@ def cryptographic_signature_check(request):
     except json.JSONDecodeError:
         return JsonResponse({"error": "Invalid JSON payload"}, status=400)
 
+    required_keys = ("razorpay_order_id", "razorpay_payment_id", "razorpay_signature")
+    if not all(data.get(k) for k in required_keys):
+        return JsonResponse({"error": "Missing required payment fields"}, status=400)
+
     try:
         # Verify the signature using razorpay's utility function. This will raise an exception if the signature is invalid.
         client.utility.verify_payment_signature(data)
