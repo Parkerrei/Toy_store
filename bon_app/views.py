@@ -275,40 +275,32 @@ def razorpay_webhook(request):
 
 # Razorpay signature verification endpoint
 def cryptographic_signature_check(request):
+    class OrderFinalizationError(Exception):
+        pass
+
     if request.method != 'POST':
         return JsonResponse({'error':'method not allowed'},status=405)
+    
     try:
         data = json.loads(request.body)
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON payload"}, status=400)
 
+    try:
         # Verify the signature using razorpay's utility function. This will raise an exception if the signature is invalid.
         client.utility.verify_payment_signature(data)
-        
-        # wrap the database operations in a transaction to ensure atomicity
-        try:
-            # Safely retrieve the order associated with the Razorpay order ID ,
-            #  so we can link the payment to the correct order in our database
-            user_order = Order.objects.select_for_update().filter(order_id=data['razorpay_order_id']).first()
-            
-            with transaction.atomic():
-                # Update the Payment status in your database to 'PAID' if the signature is valid
-                Payment.objects.create(
-                    order = user_order,
-                    payment_id = data['razorpay_payment_id'],
-                    amount = user_order.amount,
-                    status = 'PAID'
-                )
-                # Update the Order status to 'PAID' as well
-                user_order.status = 'PAID'
-                user_order.save()
-
-        except Order.DoesNotExist:
-            logger.error(f"Order with Razorpay order ID : {data['razorpay_order_id']} not found in database.")
-            return JsonResponse({'error': 'Order not found'}, status=404)
-            
     except razorpay.errors.SignatureVerificationError:
-        import traceback
-        print(traceback.format_exc())
-        return JsonResponse({'error':'signature verification failed'},status=400)
+        logger.warning("Signature verification failed for order %s", data.get("razorpay_order_id"))
+        return JsonResponse({"error": "Signature verification failed"}, status=400)       
+            
+    try:
+        finalize_paid_order(
+            razorpay_order_id=data["razorpay_order_id"],
+            razorpay_payment_id=data["razorpay_payment_id"],
+        )
+    except OrderFinalizationError as exc:
+        logger.error("Finalization error for order %s: %s", data["razorpay_order_id"], exc)
+        return JsonResponse({"error": str(exc),"payment_id": data["razorpay_payment_id"],},status=422,)
     return JsonResponse({'success':'signature verified successfullt'},status=200)
 
 # Category products view with optimization
