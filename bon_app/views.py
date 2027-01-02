@@ -164,9 +164,9 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
             'notes': {
                 'email':request.user.email,
                 'user': request.user.username,
+                'user_id': str(request.user.id),
                 'item_id':item_id_in_str,
-                "user_id": str(request.user.id),
-                "product_id": str(product.id),
+                'product_id': str(product.id),
             },
             'receipt': receipt_id,
         })
