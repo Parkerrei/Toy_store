@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-
+import requests
 
 # User signup view
 def signup_user(request):
@@ -191,37 +191,53 @@ def initiate_razorpay_checkout_for_single_item(request, productId):
 
 # helper function to finalize paid order after razorpay webhook verification
 def finalize_paid_order(razorpay_order_id, razorpay_payment_id):
-    with transaction.atomic():
         # 1. Idempotency check: prevent duplicate orders if webhook fires twice
         if Order.objects.filter(razorpay_order_id=razorpay_order_id).exists():
             return
+        
+        class OrderFinalizationError(Exception):
+            pass
 
-        # 2. Fetch the trusted order from Razorpay API to read 'notes'
-        rzp_order = client.order.fetch(razorpay_order_id)
-        notes = rzp_order.get("notes", {})
+        # 1. Fetch order from Razorpay
+        try:
+            rzp_order = client.order.fetch(razorpay_order_id)
+        except (razorpay.errors.BadRequestError, razorpay.errors.ServerError, requests.exceptions.RequestException) as api_err:
+            logger.exception("Razorpay API failure while fetching order %s", razorpay_order_id)
+            raise OrderFinalizationError("Payment gateway verification failed.") from api_err
 
-        user_id = int(notes["user_id"])
-        product_id = int(notes["product_id"])
-        quantity = int(notes["quantity"])
+        # 2. Extract and parse notes together
+        notes = rzp_order.get("notes") or {}
+        try:
+            user_id = int(notes["user_id"])
+            product_id = int(notes["product_id"])
+            quantity = int(notes["quantity"])
+        except (KeyError, TypeError, ValueError) as e:
+            logger.error("Invalid/missing notes on Razorpay order %s (%r): %s", razorpay_order_id, notes, e)
+            raise OrderFinalizationError("Order metadata is missing or invalid.") from e
 
-        # 3. Lock the product row and deduct stock
-        product = Product.objects.select_for_update().get(id=product_id)
+        with transaction.atomic():
+            user_id = int(notes["user_id"])
+            product_id = int(notes["product_id"])
+            quantity = int(notes["quantity"])
 
-        order = Order.objects.create(
-            user_id=user_id,
-            razorpay_order_id=razorpay_order_id,
-            razorpay_payment_id=razorpay_payment_id,
-            status="PAID",
-        )
-        OrderItems.objects.create(
-            order=order,
-            product=product,
-            quantity=quantity,
-            price=product.price,
-        )
+            # 3. Lock the product row and deduct stock
+            product = Product.objects.select_for_update().get(id=product_id)
 
-        product.stock = F("stock") - quantity
-        product.save(update_fields=["stock"])
+            order = Order.objects.create(
+                user_id=user_id,
+                razorpay_order_id=razorpay_order_id,
+                razorpay_payment_id=razorpay_payment_id,
+                status="PAID",
+            )
+            OrderItems.objects.create(
+                order=order,
+                product=product,
+                quantity=quantity,
+                price=product.price,
+            )
+
+            product.stock = F("stock") - quantity
+            product.save(update_fields=["stock"])
 
 
 @csrf_exempt
